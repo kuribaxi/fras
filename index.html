@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaktivt Fraslexikon – Kroppsdelar & Journalfraser</title>
+<style>
+  :root {
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --primary: #1d4ed8;
+    --primary-light: #dbeafe;
+    --primary-dark: #1e3a8a;
+    --accent: #0f766e;
+    --accent-light: #ccfbf1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  header p {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+  .search-box {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 380px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 20px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+  .body-panel {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 16px;
+  }
+  .body-panel h2 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  .body-panel .hint {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  svg.body-map {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .part-btn {
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .part-btn rect, .part-btn circle, .part-btn ellipse, .part-btn path {
+    fill: #e2e8f0;
+    stroke: #475569;
+    stroke-width: 1.5;
+    transition: all 0.15s ease;
+  }
+  .part-btn text {
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: #1e293b;
+    pointer-events: none;
+  }
+  .part-btn:hover rect, .part-btn:hover circle, .part-btn:hover ellipse, .part-btn:hover path {
+    fill: var(--primary-light);
+    stroke: var(--primary);
+    stroke-width: 2;
+  }
+  .part-btn.active rect, .part-btn.active circle, .part-btn.active ellipse, .part-btn.active path {
+    fill: var(--primary);
+    stroke: var(--primary-dark);
+    stroke-width: 2;
+  }
+  .part-btn.active text {
+    fill: #ffffff;
+  }
+  .quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    justify-content: center;
+  }
+  .pill {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .pill:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary-dark);
+  }
+  .phrases-panel {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    min-height: 520px;
+  }
+  .panel-header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .panel-header h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+  }
+  .start-banner {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: #134e4a;
+  }
+  .phrase-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    transition: border-color 0.15s;
+  }
+  .phrase-card:hover {
+    border-color: var(--primary);
+  }
+  .phrase-card.recommended {
+    border: 2px solid var(--accent);
+    background: #f0fdfa;
+  }
+  .phrase-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  .code-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .code-tag {
+    background: var(--primary-dark);
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .rec-label {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .copy-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .copy-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .phrase-text {
+    margin: 0;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+    color: #0f172a;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Interaktivt Fraslexikon – Kroppsöversikt</h1>
+    <p>Tryck på en kroppsdel för att se alla förkortningar, startrekommendation och journaltext</p>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Sök förkortning eller text (t.ex. ör, b1, knä)..." oninput="handleSearch()">
+  </div>
+</header>
+
+<div class="container">
+  <div class="body-panel">
+    <h2>Välj kroppsdel</h2>
+    <p class="hint">Klicka på en del på kroppen eller knapparna nedan</p>
+
+    <svg class="body-map" viewBox="0 0 360 560" xmlns="http://www.w3.org/2000/svg">
+      <!-- Kroppens silhuett -->
+      <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="2">
+        <!-- Huvud & Hals -->
+        <circle cx="180" cy="52" r="28"/>
+        <rect x="168" y="78" width="24" height="22" rx="6"/>
+        <!-- Bål -->
+        <path d="M135,100 L225,100 L218,225 L224,295 L136,295 L142,225 Z" rx="12"/>
+        <!-- Vänster arm (betraktarens höger) -->
+        <path d="M225,104 L256,118 L272,205 L284,278 L266,282 L250,210 L234,142 Z"/>
+        <!-- Höger arm (betraktarens vänster) -->
+        <path d="M135,104 L104,118 L88,205 L76,278 L94,282 L110,210 L126,142 Z"/>
+        <!-- Ben -->
+        <path d="M138,295 L176,295 L172,415 L168,515 L144,515 L142,415 Z"/>
+        <path d="M184,295 L222,295 L218,415 L216,515 L192,515 L188,415 Z"/>
+      </g>
+
+      <!-- Klickbara zoner -->
+      <g class="part-btn" data-part="huvud" onclick="selectPart('huvud')">
+        <rect x="12" y="14" width="102" height="26" rx="6"/>
+        <line x1="114" y1="27" x2="165" y2="38" stroke="#475569" stroke-width="1.2"/>
+        <text x="63" y="31" text-anchor="middle">Huvud / Ansikte</text>
+      </g>
+
+      <g class="part-btn" data-part="ogon" onclick="selectPart('ogon')">
+        <rect x="12" y="48" width="84" height="26" rx="6"/>
+        <line x1="96" y1="61" x2="170" y2="48" stroke="#475569" stroke-width="1.2"/>
+        <text x="54" y="65" text-anchor="middle">Ögon</text>
+      </g>
+
+      <g class="part-btn" data-part="oron" onclick="selectPart('oron')">
+        <rect x="256" y="26" width="92" height="26" rx="6"/>
+        <line x1="256" y1="39" x2="207" y2="52" stroke="#475569" stroke-width="1.2"/>
+        <text x="302" y="43" text-anchor="middle">Öron</text>
+      </g>
+
+      <g class="part-btn" data-part="nasa_mun" onclick="selectPart('nasa_mun')">
+        <rect x="256" y="60" width="92" height="26" rx="6"/>
+        <line x1="256" y1="73" x2="185" y2="63" stroke="#475569" stroke-width="1.2"/>
+        <text x="302" y="77" text-anchor="middle">Näsa / Mun</text>
+      </g>
+
+      <g class="part-btn" data-part="hals" onclick="selectPart('hals')">
+        <rect x="256" y="94" width="92" height="26" rx="6"/>
+        <line x1="256" y1="107" x2="186" y2="90" stroke="#475569" stroke-width="1.2"/>
+        <text x="302" y="111" text-anchor="middle">Hals / Thyreoidea</text>
+      </g>
+
+      <g class="part-btn" data-part="axel" onclick="selectPart('axel')">
+        <rect x="12" y="90" width="96" height="26" rx="6"/>
+        <line x1="108" y1="103" x2="132" y2="112" stroke="#475569" stroke-width="1.2"/>
+        <text x="60" y="107" text-anchor="middle">Axel / Armhåla</text>
+      </g>
+
+      <g class="part-btn" data-part="brost" onclick="selectPart('brost')">
+        <rect x="12" y="132" width="104" height="28" rx="6"/>
+        <line x1="116" y1="146" x2="165" y2="146" stroke="#475569" stroke-width="1.2"/>
+        <text x="64" y="150" text-anchor="middle">Bröst / Hjärta / Lunga</text>
+      </g>
+
+      <g class="part-btn" data-part="mage" onclick="selectPart('mage')">
+        <rect x="12" y="182" width="104" height="28" rx="6"/>
+        <line x1="116" y1="196" x2="175" y2="200" stroke="#475569" stroke-width="1.2"/>
+        <text x="64" y="200" text-anchor="middle">Mage / Buk / Njurar</text>
+      </g>
+
+      <g class="part-btn" data-part="rygg" onclick="selectPart('rygg')">
+        <rect x="256" y="150" width="92" height="28" rx="6"/>
+        <line x1="256" y1="164" x2="215" y2="175" stroke="#475569" stroke-width="1.2"/>
+        <text x="302" y="168" text-anchor="middle">Rygg / Bål</text>
+      </g>
+
+      <g class="part-btn" data-part="arm_hand" onclick="selectPart('arm_hand')">
+        <rect x="256" y="218" width="92" height="28" rx="6"/>
+        <line x1="256" y1="232" x2="270" y2="245" stroke="#475569" stroke-width="1.2"/>
+        <text x="302" y="236" text-anchor="middle">Arm / Handled / Hand</text>
+      </g>
+
+      <g class="part-btn" data-part="hoft_underliv" onclick="selectPart('hoft_underliv')">
+        <rect x="12" y="255" width="106" height="28" rx="6"/>
+        <line x1="118" y1="269" x2="165" y2="275" stroke="#475569" stroke-width="1.2"/>
+        <text x="65" y="273" text-anchor="middle">Höft / Underliv / PR</text>
+      </g>
+
+      <g class="part-btn" data-part="lar" onclick="selectPart('lar')">
+        <rect x="12" y="330" width="96" height="26" rx="6"/>
+        <line x1="108" y1="343" x2="152" y2="343" stroke="#475569" stroke-width="1.2"/>
+        <text x="60" y="347" text-anchor="middle">Lår</text>
+      </g>
+
+      <g class="part-btn" data-part="kna" onclick="selectPart('kna')">
+        <rect x="256" y="395" width="92" height="26" rx="6"/>
+        <line x1="256" y1="408" x2="206" y2="412" stroke="#475569" stroke-width="1.2"/>
+        <text x="302" y="412" text-anchor="middle">Knä</text>
+      </g>
+
+      <g class="part-btn" data-part="underben" onclick="selectPart('underben')">
+        <rect x="12" y="445" width="96" height="26" rx="6"/>
+        <line x1="108" y1="458" x2="150" y2="462" stroke="#475569" stroke-width="1.2"/>
+        <text x="60" y="462" text-anchor="middle">Underben / Vad</text>
+      </g>
+
+      <g class="part-btn" data-part="fot" onclick="selectPart('fot')">
+        <rect x="256" y="495" width="92" height="26" rx="6"/>
+        <line x1="256" y1="508" x2="208" y2="512" stroke="#475569" stroke-width="1.2"/>
+        <text x="302" y="512" text-anchor="middle">Fot / Fotled / Tår</text>
+      </g>
+    </svg>
+
+    <div class="quick-pills">
+      <button class="pill" data-part="helkropp" onclick="selectPart('helkropp')">Helkropp / Neurologi / AT</button>
+      <button class="pill" data-part="hud" onclick="selectPart('hud')">Alla hudfraser (H, akne, sk)</button>
+    </div>
+  </div>
+
+  <div class="phrases-panel" id="phrasesPanel">
+    <!-- Fylls dynamiskt -->
+  </div>
+</div>
+
+<script>
+const DATA = {
+  oron: {
+    title: "Öron",
+    startTip: "Börja med <strong>ör2</strong> eller <strong>ör6</strong> vid normalstatus (retningsfria/ua), eller <strong>ör</strong> vid vax/behandlingsplan.",
+    phrases: [
+      { code: "ör2", rec: true, text: "Bilateralt retningsfria hörselgångar och trumhinnor." },
+      { code: "ör6", rec: true, text: "Bilat hg ua. Bleka normalställda trh. Luftade mellanöron" },
+      { code: "ör", rec: true, text: "Öron Vä en del vax dock ej helt tilltäppande. Höger hg fritt, trh insp ua. HA höger. Bedömning Således en del vax vä hörselgång men ej tilltäppande. Skall ändå sprejas med vaxupplösande sprej x2 dagl i 1 v och sedan spolning hemma. Pga snar katarakt-op avvaktar vi med vaxbehandlingen tills o" },
+      { code: "ör1", text: "Har en mild extern otit grad 1. Ingen sekretion. Ingen rodnad. Inga infektionstecken. Normalställd trumhinna. Transparent, intakt." },
+      { code: "ör3", text: "STrumhinnan har ett normalt utseende men är vanligtvis ogenomskinlig (kan vara matt, gulaktig [bärnstensgul] eller lätt gråaktig) och ibland kärlinjicerad (radierande kärlteckningar) och som regel är den indragen (retraherad) och centralt belägen.En vätskespegel (vätska i mellanörat) kan vara synlig" },
+      { code: "ör4", text: "lätt indragna bilateralt men lyfter fint inverst på siegling, inga infektionstecken" },
+      { code: "ör5", text: "Otoskopi: Vänster: Indragen trumhinna, lite lätt rodnad i övre kanten. Ingen generell rodnad." },
+      { code: "trh", text: "buktande icke ogenomskinlig trh:or bilateralt" }
+    ]
+  },
+  mage: {
+    title: "Mage / Buk & Njurar",
+    startTip: "Börja med <strong>b2</strong> eller <strong>b5</strong> för enkel normalstatus, <strong>b1</strong>/<strong>b3</strong> vid lätt ömhet, eller <strong>b6</strong> för buksmärta-anamnes. (Observera att <strong>b</strong> utan siffra är tom i lexikonet.)",
+    phrases: [
+      { code: "b2", rec: true, text: "Normalkonfigurerad. Normala tarmljud. Palperas mjuk och oöm. Inga patologiskt palp. resistenser. Ingen dunkömhet över njurloger. Ingen hepato- eller splenomegali." },
+      { code: "b5", rec: true, text: "Palperas mjuk och oöm. Tarmljud finns." },
+      { code: "b1", text: "mjuk och oöm, normal tarmljud, inga palpabla resistenser eller organomegali. Ses sammanfallen. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, men lätt öm umbilikalt vä, inga palpabla resistenser eller organomegali." },
+      { code: "b3", text: "Ses sammanfallen. Inga operationsärr. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, lätt ömmande vid palp i epigastriet men i övrigt oöm, inga palpabla resistenser och ingen palpabel organomegali. Ej dunkömhet över höger arcus eller njurloger." },
+      { code: "b4", text: "Mjuk/symmetrisk, ej banköm över njurar, negativ Murphys och McBurneys. Relaterad smärta med strålning mot vä arkus." },
+      { code: "b6", text: "Återkommande märta i övre delen av magen, som en tyngdkänsla, igår mer kontinuerlig men minskad smärta än tidigare. NRS 5-6. Afebril. Inga kända sjukdomar i botten. Inget trauma mot magen. Inget illamående el kräkn. Ej påverkat allmäntillstånd. Kan sköta magen samt miktera utan problem" },
+      { code: "njur", text: "Ej dunkömhet över höger arcus eller njurloger." },
+      { code: "njur1 / dunk", text: "ej dunkömhet över njurloger" },
+      { code: "UVI", text: "lätt palpömhet suprapubisk, ej dunkömhet över njurloger" }
+    ]
+  },
+  kna: {
+    title: "Knä",
+    startTip: "Börja med <strong>knä</strong> eller <strong>knä3</strong> (vä knä) eller <strong>knä2</strong> / <strong>knää</strong> (hö knä).",
+    phrases: [
+      { code: "knä", rec: true, text: "Knästatus: Vä Överrörlig ROM ua. Ingen hydrops. Stabil i sidled. Impingement test ua. Knäpper över psoas. Öm troch major." },
+      { code: "knä2", rec: true, text: "Hö knä: Ingen svullnad, rodnad eller felställning. Ingen ömhet över ledspringor, patella eller tibiafästet. Ingen värmeökning. Fullt sträck- och böjförmåga, men smärta i knävecket vid utåtrotation av underbenet i extension. Lachmans test: Negativt. Främre/bakre draglåda: Ingen patologisk laxitet." },
+      { code: "knä2fort.", text: "McMurray: Smärta i knävecket vid utåtrotation av underbenet i extension, men ingen tydlig låsning." },
+      { code: "knä3", text: "Vä knä: Stabilt i sidled. Ingen svullnad, värmeökning, rodnad eller palpömhet. God sträck- och böjförmåga, men smärta över patella vid flexion." },
+      { code: "knää", text: "Höger knä: Ingen svullnad, rodnad eller värmeökning. Palpationsömhet både medialt och lateralt. Ingen rörelseinskränkning, stabil i sidled." },
+      { code: "knä1", text: "HÖ: Mkt stor palpömhet över medial ledspringa. Kan flektera fullt men smärta i ändläget medialt. Mc Murray neg, dock svårt att bedöma Lachman, stabil i sidled." },
+      { code: "knä11", text: "Lokalstatus hö knä: Kraftig valgusställning, lätt svullnad, ömhet medialt, flexion 110-120°, full extension, nedsatt quadricepsstyrka, krepitationer vid rörelse." }
+    ]
+  },
+  rygg: {
+    title: "Rygg & Bål",
+    startTip: "Börja alltid med <strong>rygg1</strong> för komplett ryggstatus (själva ordet <em>rygg</em> är tomt i lexikonet).",
+    phrases: [
+      { code: "rygg1", rec: true, text: "Går/står ua. Ingen hälta. Tå/hälgång ua. Huksittning ua. Framåt-och sidoflexion ua. Ej palpöm över kotpelaren eller paravertebrala muskulaturen. Motorik/sensorik ua. Grovkrafter ua. Lasegue negativ. Höfter ua. Bedömning Muskulärt, sannolikt pga felbelastning. Rek sjg" },
+      { code: "spänd", text: "Något ökad muskeltonus i bröstrygg" },
+      { code: "böld", text: "har en röd svullnad ca 2x2 cm i diameter med värmeökning och lätt palpömhet vid mellersta delen av ryggraden" },
+      { code: "bältros", text: "har några pustler på rodnad bas ca 4-8 mm stora på bålen (mest vid skulderblad) samt på vä skinka och lårben" },
+      { code: "dermatoskop", text: "I dermatoskop inspekteras flertalet benigna naevus på ryggtavlan, buken, några mindre på armar och ben. Kontrollerat hela huden förutom hårbotten och kalsongregionen. Pat har dock inte noterat något där och kontrollerar själv noga." }
+    ]
+  },
+  brost: {
+    title: "Bröstkorg, Hjärta & Lungor",
+    startTip: "Börja med <strong>h1</strong> (hjärta) och <strong>114</strong> eller <strong>14</strong> (lungor) för normalstatus.",
+    phrases: [
+      { code: "h1", rec: true, text: "Auskulteras med regelbunden, normofrekvent rytm. Rena toner, utan bi- eller blåsljud." },
+      { code: "h / h2 / hh", text: "Regelbunden rytm, normofrekvent. Inga hörbara bi- eller blåsljud." },
+      { code: "h3", text: "Auskulteras med regelbunden rytm, ca 76 slag per minut. Noteras systoliskt blåsljud med PM över apex." },
+      { code: "114", rec: true, text: "Sidlika rena andningsljud." },
+      { code: "115 / 116", text: "Auskulteras med vesikulära andningsljud bilateralt. Ingen krepitation, ronki eller dämpning." },
+      { code: "113", text: "Auskulteras med vesikulära andningsljud bilateralt. Inga rassel eller ronki. Ingen dämpning, ej stridor eller förlängt exspirium." },
+      { code: "15 / 122", text: "Överallt rena andningsljud. Ej samtalsdyspné." },
+      { code: "112", text: "normal andningsljud, inspektion av thorax vid andning: ua, perkussion över lungfälten: ua, har palpömhet över revben på vänster distala delen av bröstkorgs framsida" },
+      { code: "100 / 17", text: "Obstruktiv / väsande bronkljud bilateralt med ronki." },
+      { code: "bröstman", text: "Bröst: Ökad fettvävnad över brösten, palp. utan patol. resistenser." }
+    ]
+  },
+  huvud: {
+    title: "Huvud, Skalp & Ansikte",
+    startTip: "Börja med <strong>hv</strong> för normalstatus på skalp och ansikte.",
+    phrases: [
+      { code: "hv", rec: true, text: "Skalp och ansikte: inspiratoriskt och palpatoriskt utan anmärkning." },
+      { code: "sd", text: "ansikte: har tre välavgränsade ljusbruna hudförändringar med jämn pigmentering, var och en cirka 5 mm i diameter. En av dem finns ovanför höger kind, en annan vid vänster käklinje och den tredje på vänster sida av näsroten." },
+      { code: "H1", text: "har några välavgränsade, ljusbruna hudförändringar på hjässan med jämn pigmentering, storlek cirka 4-8 mm" },
+      { code: "H5", text: "har några hudförändringar med hyperkeratos i olika storlekar med jämn pigmentering på hö tinning." },
+      { code: "akne", text: "mm stora papler på hakan och kinderna, varav vissa är inflammerade och omgivna av rodnad" },
+      { code: "aknel", text: "Flera cirka 5 mm stora papler på panna, bröstkorg och rygg. Vissa förändringar är inflammerade med omgivande rodnad." }
+    ]
+  },
+  ogon: {
+    title: "Ögon",
+    startTip: "Börja med <strong>ög</strong> för normal ögonstatus eller <strong>konj 1</strong> vid ögoninfektion.",
+    phrases: [
+      { code: "ög", rec: true, text: "Oretade, ej ikteriska." },
+      { code: "konj 1", text: "bedöms som misstänkt bakteriell konjunktivit, rec Kloramfenikol ögondroppar enl. ordination i TC. åvb, hygien råd." },
+      { code: "konjbarn", text: "dagisbarn, pappan är med, har sedan en vecka haft besvär med varig vä öga med tårflöde, har mer kladdigt sekret på morgonen när vaknar. Föräldrar har försökt torka bort varet utan vidare effekt. Mår bra för övrigt.lätt svullet nedre ögonlock, har discharge vid inre ögonvinkeln," },
+      { code: "ögl", text: "Din ögonbotten undersökning visar EJ avvikande fynd(retinopati), du ska göra ny ögonbotten undersökning om 2 år." }
+    ]
+  },
+  nasa_mun: {
+    title: "Näsa, Mun & Svalg",
+    startTip: "Börja med <strong>mun</strong> för komplett mun- och svalgstatus och <strong>näsa</strong> för nässtatus.",
+    phrases: [
+      { code: "mun", rec: true, text: "Slemhinnan ses normalfuktad och oretad. Inga förstorade tonsiller och/eller beläggningar. Fritt bakåt. Inget blod eller var på bakre svalgväggen. God tandstatus utan erosioner på emaljen." },
+      { code: "näsa", rec: true, text: "I septum över medellinjen väsentligen retningsfritt för övrigt. Inspekterar dock ej med optik. Klart sekret." },
+      { code: "näsa1", text: "Lätt mängd slemmig sekretion bilat." },
+      { code: "kok", text: "Råd om koksaltlösning nässpray mot täppt i näsan." }
+    ]
+  },
+  hals: {
+    title: "Hals, Lymfkörtlar & Sköldkörtel",
+    startTip: "Börja med <strong>th2</strong> för sköldkörtel och <strong>hv1</strong> för lymfkörtlar huvud-hals.",
+    phrases: [
+      { code: "th2", rec: true, text: "Palperas ua." },
+      { code: "hv1", rec: true, text: "Huvud-hals och supraklavikulärt, ej palpabla." },
+      { code: "H11", text: "Flera välavgränsade, ljusbruna hudförändringar spridda över hela kroppen. Dessa är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av halsen finns en brun hudförändring, cirka 6 mm i diameter och 4 mm upphöjd, med misstänkt ojämn pigmentering." }
+    ]
+  },
+  axel: {
+    title: "Axel & Armhåla (Axill)",
+    startTip: "Använd <strong>knöl</strong> eller <strong>lymf3</strong> vid resistens i axill, och <strong>bedh</strong> vid halonevus på skuldra.",
+    phrases: [
+      { code: "knöl", rec: true, text: "Lokalstatus Höger axill: sc palperas en hård, cirka 1 cm stor resistens. Lätt öm, slät och fritt rörlig. Sannolikt aterom/fibrom eller dylikt. Ytliga lymfkörtlar Palperas utan anmärkning - lokoregionalt" },
+      { code: "lymf3", text: "HÖ AXILL: I bakre maxillarlinjen en 2 cm subcutan resistens med lätt palpömhet. Ingen hudrodnad. Ingen fluktuation. Navlar sig vid palp." },
+      { code: "bedh", text: "Aktuellt frisk, sedan sommaren en vit ring runt ett fibrom. Bedömning Halonevus på vä skuldra. Information." },
+      { code: "ak", text: "har röda utslag med förstoppade porer på panna samt över axlar" }
+    ]
+  },
+  arm_hand: {
+    title: "Överarm, Handled & Hand/Fingrar",
+    startTip: "Börja med <strong>karpal</strong> för hand/handledstest, <strong>handled</strong> för smärtanamnes, eller <strong>nageltrång</strong> / <strong>op</strong> för finger.",
+    phrases: [
+      { code: "karpal", rec: true, text: "Tinells tecken neg. Phalens test u a." },
+      { code: "handled", text: "Smärtan uppkommer vid ansträngning men ibland även utan anledning, ej strålning eller domningar i händer, har även haft viss smärta i fotleder, ibland vaknar av smärta i vä handled," },
+      { code: "bedh1", text: "Cirka 5cm stor rodnad hö överarm. Tydlig kantfjällning. Skarp avgränsning. Inget öppet sår. Bedömning Svampinfektion? Skrapar bort hudflagor för DNA-analys, kontakt med pat efter svar." },
+      { code: "nageltrång", text: "då fingertoppen svullnar och blir spänt, ömmar, blir rodnat och bultar. Nu åter sådan fingersvullnad. Kommit lite var ibland, Afebril, minskad svullnad idag, men fortsatt ömt." },
+      { code: "op", text: "I LA och sterila förhållanden fingerblock tages bort en liten glasbit på 4x4 mm. Tryckförband och högläge idag. Informeras om infektionsrisk. Får återkomma vid behov." }
+    ]
+  },
+  hoft_underliv: {
+    title: "Höft, Ljumske, Underliv & Ändtarm",
+    startTip: "Börja med <strong>pross</strong> / <strong>pros2</strong> för normal prostata, <strong>reko</strong> / <strong>ändtarm1</strong> för normal rektalpalpation, eller <strong>pen4</strong> för yttre genitalia.",
+    phrases: [
+      { code: "pross", rec: true, text: "PR: Kan palpera nedre delen av prostatan som palperas drygt normalstor, oöm. utan säkra hårda partier." },
+      { code: "pros2", text: "Drygt normalstor, benign prostata. Oöm." },
+      { code: "pros / pros1 / pros3 / pros4", text: "Varianter för förstorad prostata (mjuk/elastisk resp. hård konsistens)." },
+      { code: "reko", rec: true, text: "Ändtarmsöppningen inspekteras oretad och utan sår eller annan patologi. Normal sfinktertonus. Rektalslemhinnan palperas slät och utan resistenser. Prostata är normal till storlek och konsistens, inga palpabla knölar. Bevarad mittlinje. Normalfärgad avföring på handsken, inget blod." },
+      { code: "ändtarm1", text: "ändtarm: ingen fissur inspekteras vid ändtarmsöppningen, normal rektalpalpation, ej blod på handske, ej hemorrojder." },
+      { code: "rek1 / rek2 / rekol / ändtarm", text: "Varianter med mjuk svullnad kl. 4, 7, 8 eller 12 vid rektalpalpation." },
+      { code: "pen4", rec: true, text: "YG: penis inspekteras ua. Bägge testiklar palperas släta utan smärta. Vänster bitestikel ua. På höger sida tydlig uppdrivning över epididymis, lätt ömmande." },
+      { code: "balanit / pen1", text: "har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." },
+      { code: "pen2 / pen3", text: "Detaljerad status för penis, testiklar och varikocele." },
+      { code: "sår", text: "Har fått ett sår på vänster höft efter skav mot sänggrinden. Såret är ytligt hudavskrap. Har även fått en blåsa på klinkan." }
+    ]
+  },
+  lar: {
+    title: "Lår",
+    startTip: "Välj <strong>em</strong> vid misstänkt borrelia-erytem på lår, eller <strong>sår1</strong> vid rivmärken.",
+    phrases: [
+      { code: "em", rec: true, text: "på baksidan av vä lår har ett ringform rodnad hudutslag ca 5 cm*12 cm med central avblekning, ej värmeökning." },
+      { code: "sår1", text: "Rivlikande rispor till synes under läkning på insidan av vänster lår." },
+      { code: "H1111", text: "lår med misstänkt utseende och ojämn pigmentering cirka 8-12 mm i diameter" }
+    ]
+  },
+  underben: {
+    title: "Underben & Vad",
+    startTip: "Börja med <strong>ej</strong> eller <strong>ej1</strong> för att dokumentera avsaknad av underbensödem.",
+    phrases: [
+      { code: "ej", rec: true, text: "Ej underbenssvullnad" },
+      { code: "ej1", rec: true, text: "Ingen pittingödem på underben" },
+      { code: "bor", text: "har ett ringformad rött hudutslag på höger vad med klar central" },
+      { code: "ven", text: "Venös insufficiens" }
+    ]
+  },
+  fot: {
+    title: "Fot, Fotled & Tår",
+    startTip: "Börja alltid med <strong>fot</strong> för komplett perifer cirkulation, sensibilitet och hudstatus på fötterna.",
+    phrases: [
+      { code: "fot", rec: true, text: "sensibilitet o vibrationsinne u.a. bilat. Ej torr hud, Inga deformiteter, sår, svullnader, eller ödem, har bra cirkulation bilat. palperbara fotpulsar bilat. inga nagelförändringar." },
+      { code: "fotled", text: "fotknöl malleol laterala mediala" },
+      { code: "nagel", text: "har missfärgad, skörd och förtjockad nagel mest på dig 4, 5" },
+      { code: "nagel1", text: "Tånaglar i hö fot uppvisar uttalad missfärgning och dystrofi. Nageln på dig I visar mörkbrun till svart subungual missfärgning. Dig II och V är gulaktigt missfärgade, förtjockade och oregelbundna i kanten med smulig nagelstruktur" },
+      { code: "nagelsvamp", text: "Tånaglarna uppvisar uttalad onykodystrofi med förtjockade, missfärgade och oregelbundna nagelplattor. Färgskiftningar mot gulbrunt samt tecken på subungual hyperkeratos förekommer. Nagelplattorna är delvis upphöjda och har ojämn yta. Mest uttalad besvär i vänster fot" }
+    ]
+  },
+  helkropp: {
+    title: "Helkroppsstatus, Neurologi & Allmäntillstånd",
+    startTip: "Börja med <strong>status</strong> för samlat kroppsstatus, <strong>n0</strong> / <strong>n8</strong> för neurologstatus, och <strong>01</strong> för allmäntillstånd.",
+    phrases: [
+      { code: "status", rec: true, text: "Allmäntillstånd Gott och opåverkat. Hjärta-kärl Regelbunden rytm, inga bi- eller blåsljud. Lungor Vesikulära andningsljud. Inga rassel eller ronki. Nervsystem Pupillreflexer för ljus samt ögonrörelser utan anmärkning. Sensorik och motorik ansikte samt extremiteter utan anmärkning. Reflexer ne" },
+      { code: "01", rec: true, text: "Gott, opåv. resonerar adekvat. Inga benödem. Perifer saturation 98%." },
+      { code: "00", text: "opåv, cor-pulm fys ua" },
+      { code: "n0", rec: true, text: "Likstora pupiller som reagerar utan anmärkning för ljus, ögonmotorik och synfält bilateralt utan anmärkning. Orienterad x 3. Gång och balans är normala, Babinski föreligger ej. Patienten uppvisar normal styrka i alla fyra extremiteter.Reflexer ua, ej nackstelhet." },
+      { code: "n8", text: "Pupiller reagerar u.a. för direkt och indirekt ljus. Ej nackstyv. Grasset negativ. Finger-näs u.a. Sensibilitet ansikte, övre och nedre extremiteter är u.a. Normal grov kraft övre och nedre extremiteter. Häl-knä, diadokokinesi är u.a. Rombergs negativ." },
+      { code: "n / n00 / n10–n12 / n2–n7", text: "Flera varianter av utökat neurolog- och kranialnervsstatus i lexikonet." }
+    ]
+  },
+  hud: {
+    title: "Alla Hudfraser (H-serien, naevus, keratoser)",
+    startTip: "Börja med <strong>H</strong> för enstaka benign förändring eller <strong>H4</strong> för flertal benigna nevus på bålen.",
+    phrases: [
+      { code: "H", rec: true, text: "har en välavgränsat ljusbrunt hudförändring med jämnt pigmentering ca 1 cm i diameter" },
+      { code: "H4", rec: true, text: "Flertal benigna nevus på bålen. En keratos i vä ljumske Bedömning Benigna, lugnande besked." },
+      { code: "H2", text: "Helt oretad nuläget, inga tecken till dermografism." },
+      { code: "H3", text: "har några välavgränsade ljusbruna hudförändringar med jämnt pigmentering ca 1-2 cm i diameter och 1-2 mm upphöjda" },
+      { code: "H11", text: "Flera välavgränsade, ljusbruna hudförändringar spridda över hela kroppen. Dessa är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av halsen finns en brun hudförändring, cirka 6 mm i diameter och 4 mm upphöjd, med misstänkt ojämn pigmentering." },
+      { code: "H111", text: "Flera välavgränsade, ljusbruna hudförändringar är spridda över hela kroppen. De flesta är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av ansiktet finns en brun hudförändring, samt en liknande på framsidan av bröstkorgen, en på ryggen och en på framsidan av vänster" },
+      { code: "fibrom", text: "Tre välavgränsade, ljusbruna hudförändringar med jämn pigmentering. En på magen, en i vänster armhåla och en under BH-bandet på höger sida. Storlek cirka 3-5 mm, upphöjda cirka 4-5 mm." },
+      { code: "sk / sk1", text: "seborroisk keratos / seborroiska keratoser" }
+    ]
+  }
+};
+
+let currentPart = 'oron';
+
+function selectPart(partKey) {
+  currentPart = partKey;
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.part-btn, .pill').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-part') === partKey);
+  });
+  renderPart(partKey);
+}
+
+function renderPart(partKey) {
+  const item = DATA[partKey];
+  const panel = document.getElementById('phrasesPanel');
+  let html = `
+    <div class="panel-header">
+      <h2>${item.title}</h2>
+      <div class="start-banner">${item.startTip}</div>
+    </div>
+  `;
+  item.phrases.forEach((p, idx) => {
+    html += `
+      <div class="phrase-card ${p.rec ? 'recommended' : ''}">
+        <div class="phrase-top">
+          <div class="code-badge">
+            <span class="code-tag">${p.code}</span>
+            ${p.rec ? '<span class="rec-label">Börja här</span>' : ''}
+          </div>
+          <button class="copy-btn" onclick="copyText(this, ${idx}, '${partKey}')">Kopiera text</button>
+        </div>
+        <p class="phrase-text">${p.text}</p>
+      </div>
+    `;
+  });
+  panel.innerHTML = html;
+}
+
+function copyText(btn, idx, partKey) {
+  const text = DATA[partKey].phrases[idx].text;
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Kopierad!";
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) {
+    renderPart(currentPart);
+    return;
+  }
+  document.querySelectorAll('.part-btn, .pill').forEach(el => el.classList.remove('active'));
+  const panel = document.getElementById('phrasesPanel');
+  let results = [];
+  Object.entries(DATA).forEach(([key, section]) => {
+    section.phrases.forEach(p => {
+      if (p.code.toLowerCase().includes(q) || p.text.toLowerCase().includes(q) || section.title.toLowerCase().includes(q)) {
+        results.push({ sectionTitle: section.title, ...p });
+      }
+    });
+  });
+
+  let html = `
+    <div class="panel-header">
+      <h2>Sökresultat för "${q}" (${results.length} träffar)</h2>
+      <div class="start-banner">Klicka på en kroppsdel till vänster för att återgå till regionvyn.</div>
+    </div>
+  `;
+  if (results.length === 0) {
+    html += `<p>Inga fraser matchade sökningen.</p>`;
+  } else {
+    results.forEach((r, i) => {
+      html += `
+        <div class="phrase-card ${r.rec ? 'recommended' : ''}">
+          <div class="phrase-top">
+            <div class="code-badge">
+              <span class="code-tag">${r.code}</span>
+              <span style="font-size:0.82rem;color:#475569;font-weight:600;">${r.sectionTitle}</span>
+              ${r.rec ? '<span class="rec-label">Börja här</span>' : ''}
+            </div>
+            <button class="copy-btn" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.textContent); this.textContent='Kopierad!'; setTimeout(()=>this.textContent='Kopiera text',1400)">Kopiera text</button>
+          </div>
+          <p class="phrase-text">${r.text}</p>
+        </div>
+      `;
+    });
+  }
+  panel.innerHTML = html;
+}
+
+selectPart('oron');
+</script>
+</body>
+</html>
