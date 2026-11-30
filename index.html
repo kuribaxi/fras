@@ -35,217 +35,78 @@
     align-items: center;
     gap: 12px;
   }
-  header h1 {
-    margin: 0;
-    font-size: 1.35rem;
-  }
-  header p {
-    margin: 2px 0 0;
-    font-size: 0.9rem;
-    color: #cbd5e1;
-  }
-  .search-box {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-    max-width: 380px;
-  }
+  header h1 { margin: 0; font-size: 1.35rem; }
+  header p { margin: 2px 0 0; font-size: 0.9rem; color: #cbd5e1; }
+  .search-box { display: flex; gap: 8px; width: 100%; max-width: 380px; }
   .search-box input {
-    width: 100%;
-    padding: 9px 14px;
-    border-radius: 8px;
-    border: none;
-    font-size: 0.95rem;
-    outline: none;
+    width: 100%; padding: 9px 14px; border-radius: 8px; border: none;
+    font-size: 0.95rem; outline: none;
   }
   .container {
-    display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: 24px;
-    max-width: 1400px;
-    margin: 24px auto;
-    padding: 0 20px;
-    align-items: start;
+    display: grid; grid-template-columns: 380px 1fr; gap: 24px;
+    max-width: 1400px; margin: 24px auto; padding: 0 20px; align-items: start;
   }
-  @media (max-width: 920px) {
-    .container {
-      grid-template-columns: 1fr;
-    }
-  }
+  @media (max-width: 920px) { .container { grid-template-columns: 1fr; } }
   .body-panel {
-    background: var(--card);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    border: 1px solid var(--border);
-    position: sticky;
-    top: 16px;
+    background: var(--card); border-radius: 14px; padding: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid var(--border);
+    position: sticky; top: 16px;
   }
-  .body-panel h2 {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
-    text-align: center;
-  }
-  .body-panel .hint {
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin: 0 0 12px;
-  }
-  svg.body-map {
-    width: 100%;
-    max-width: 340px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-  .part-btn {
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
+  .body-panel h2 { margin: 0 0 6px; font-size: 1.05rem; text-align: center; }
+  .body-panel .hint { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
+  svg.body-map { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
+  .part-btn { cursor: pointer; transition: all 0.15s ease; }
   .part-btn rect, .part-btn circle, .part-btn ellipse, .part-btn path {
-    fill: #e2e8f0;
-    stroke: #475569;
-    stroke-width: 1.5;
-    transition: all 0.15s ease;
+    fill: #e2e8f0; stroke: #475569; stroke-width: 1.5; transition: all 0.15s ease;
   }
-  .part-btn text {
-    font-size: 10.5px;
-    font-weight: 700;
-    fill: #1e293b;
-    pointer-events: none;
-  }
+  .part-btn text { font-size: 10.5px; font-weight: 700; fill: #1e293b; pointer-events: none; }
   .part-btn:hover rect, .part-btn:hover circle, .part-btn:hover ellipse, .part-btn:hover path {
-    fill: var(--primary-light);
-    stroke: var(--primary);
-    stroke-width: 2;
+    fill: var(--primary-light); stroke: var(--primary); stroke-width: 2;
   }
   .part-btn.active rect, .part-btn.active circle, .part-btn.active ellipse, .part-btn.active path {
-    fill: var(--primary);
-    stroke: var(--primary-dark);
-    stroke-width: 2;
+    fill: var(--primary); stroke: var(--primary-dark); stroke-width: 2;
   }
-  .part-btn.active text {
-    fill: #ffffff;
-  }
-  .quick-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 14px;
-    justify-content: center;
-  }
+  .part-btn.active text { fill: #ffffff; }
+  .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; justify-content: center; }
   .pill {
-    background: #f1f5f9;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--text);
+    background: #f1f5f9; border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text);
   }
-  .pill:hover {
-    background: var(--primary-light);
-    border-color: var(--primary);
-  }
-  .pill.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary-dark);
-  }
+  .pill:hover { background: var(--primary-light); border-color: var(--primary); }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
   .phrases-panel {
-    background: var(--card);
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    border: 1px solid var(--border);
-    min-height: 520px;
+    background: var(--card); border-radius: 14px; padding: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid var(--border); min-height: 520px;
   }
-  .panel-header {
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 14px;
-    margin-bottom: 18px;
-  }
-  .panel-header h2 {
-    margin: 0 0 6px;
-    font-size: 1.35rem;
-    color: var(--primary-dark);
-  }
+  .panel-header { border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 18px; }
+  .panel-header h2 { margin: 0 0 6px; font-size: 1.35rem; color: var(--primary-dark); }
   .start-banner {
-    background: var(--accent-light);
-    border-left: 4px solid var(--accent);
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-size: 0.92rem;
-    color: #134e4a;
+    background: var(--accent-light); border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 6px; font-size: 0.92rem; color: #134e4a;
   }
   .phrase-card {
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-    background: #f8fafc;
-    transition: border-color 0.15s;
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;
+    margin-bottom: 12px; background: #f8fafc; transition: border-color 0.15s;
   }
-  .phrase-card:hover {
-    border-color: var(--primary);
-  }
-  .phrase-card.recommended {
-    border: 2px solid var(--accent);
-    background: #f0fdfa;
-  }
-  .phrase-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    gap: 10px;
-  }
-  .code-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .phrase-card:hover { border-color: var(--primary); }
+  .phrase-card.recommended { border: 2px solid var(--accent); background: #f0fdfa; }
+  .phrase-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; }
+  .code-badge { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .code-tag {
-    background: var(--primary-dark);
-    color: #fff;
+    background: var(--primary-dark); color: #fff;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-weight: 700;
-    font-size: 0.95rem;
-    padding: 3px 10px;
-    border-radius: 6px;
+    font-weight: 700; font-size: 0.95rem; padding: 3px 10px; border-radius: 6px;
   }
   .rec-label {
-    background: var(--accent);
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    text-transform: uppercase;
+    background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
   }
   .copy-btn {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--text);
+    background: #fff; border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text);
   }
-  .copy-btn:hover {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .phrase-text {
-    margin: 0;
-    font-size: 0.95rem;
-    white-space: pre-wrap;
-    color: #0f172a;
-  }
+  .copy-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .phrase-text { margin: 0; font-size: 0.95rem; white-space: pre-wrap; color: #0f172a; }
 </style>
 </head>
 <body>
@@ -256,7 +117,7 @@
     <p>Tryck på en kroppsdel för att se alla förkortningar, startrekommendation och journaltext</p>
   </div>
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="Sök förkortning eller text (t.ex. ör, b1, knä)..." oninput="handleSearch()">
+    <input type="text" id="searchInput" placeholder="Sök förkortning eller text (t.ex. H1, B2, knä, LKM)..." oninput="handleSearch()">
   </div>
 </header>
 
@@ -268,25 +129,20 @@
     <svg class="body-map" viewBox="0 0 360 560" xmlns="http://www.w3.org/2000/svg">
       <!-- Kroppens silhuett -->
       <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="2">
-        <!-- Huvud & Hals -->
         <circle cx="180" cy="52" r="28"/>
         <rect x="168" y="78" width="24" height="22" rx="6"/>
-        <!-- Bål -->
         <path d="M135,100 L225,100 L218,225 L224,295 L136,295 L142,225 Z" rx="12"/>
-        <!-- Vänster arm (betraktarens höger) -->
         <path d="M225,104 L256,118 L272,205 L284,278 L266,282 L250,210 L234,142 Z"/>
-        <!-- Höger arm (betraktarens vänster) -->
         <path d="M135,104 L104,118 L88,205 L76,278 L94,282 L110,210 L126,142 Z"/>
-        <!-- Ben -->
         <path d="M138,295 L176,295 L172,415 L168,515 L144,515 L142,415 Z"/>
         <path d="M184,295 L222,295 L218,415 L216,515 L192,515 L188,415 Z"/>
       </g>
 
-      <!-- Klickbara zoner -->
+      <!-- Klickbara zoner – mappar mot nya serier -->
       <g class="part-btn" data-part="huvud" onclick="selectPart('huvud')">
         <rect x="12" y="14" width="102" height="26" rx="6"/>
         <line x1="114" y1="27" x2="165" y2="38" stroke="#475569" stroke-width="1.2"/>
-        <text x="63" y="31" text-anchor="middle">Huvud / Ansikte</text>
+        <text x="63" y="31" text-anchor="middle">Huvud / Ansikte (HV)</text>
       </g>
 
       <g class="part-btn" data-part="ogon" onclick="selectPart('ogon')">
@@ -304,31 +160,31 @@
       <g class="part-btn" data-part="nasa_mun" onclick="selectPart('nasa_mun')">
         <rect x="256" y="60" width="92" height="26" rx="6"/>
         <line x1="256" y1="73" x2="185" y2="63" stroke="#475569" stroke-width="1.2"/>
-        <text x="302" y="77" text-anchor="middle">Näsa / Mun</text>
+        <text x="302" y="77" text-anchor="middle">Näsa / Mun (M)</text>
       </g>
 
       <g class="part-btn" data-part="hals" onclick="selectPart('hals')">
         <rect x="256" y="94" width="92" height="26" rx="6"/>
         <line x1="256" y1="107" x2="186" y2="90" stroke="#475569" stroke-width="1.2"/>
-        <text x="302" y="111" text-anchor="middle">Hals / Thyreoidea</text>
+        <text x="302" y="111" text-anchor="middle">Hals / Lymf (Y)</text>
       </g>
 
       <g class="part-btn" data-part="axel" onclick="selectPart('axel')">
         <rect x="12" y="90" width="96" height="26" rx="6"/>
         <line x1="108" y1="103" x2="132" y2="112" stroke="#475569" stroke-width="1.2"/>
-        <text x="60" y="107" text-anchor="middle">Axel / Armhåla</text>
+        <text x="60" y="107" text-anchor="middle">Axel / Armhåla (Y)</text>
       </g>
 
       <g class="part-btn" data-part="brost" onclick="selectPart('brost')">
         <rect x="12" y="132" width="104" height="28" rx="6"/>
         <line x1="116" y1="146" x2="165" y2="146" stroke="#475569" stroke-width="1.2"/>
-        <text x="64" y="150" text-anchor="middle">Bröst / Hjärta / Lunga</text>
+        <text x="64" y="150" text-anchor="middle">Bröst / Hjärta (C) / Lunga (L)</text>
       </g>
 
       <g class="part-btn" data-part="mage" onclick="selectPart('mage')">
         <rect x="12" y="182" width="104" height="28" rx="6"/>
         <line x1="116" y1="196" x2="175" y2="200" stroke="#475569" stroke-width="1.2"/>
-        <text x="64" y="200" text-anchor="middle">Mage / Buk / Njurar</text>
+        <text x="64" y="200" text-anchor="middle">Mage / Buk (B) / Njurar</text>
       </g>
 
       <g class="part-btn" data-part="rygg" onclick="selectPart('rygg')">
@@ -340,7 +196,7 @@
       <g class="part-btn" data-part="arm_hand" onclick="selectPart('arm_hand')">
         <rect x="256" y="218" width="92" height="28" rx="6"/>
         <line x1="256" y1="232" x2="270" y2="245" stroke="#475569" stroke-width="1.2"/>
-        <text x="302" y="236" text-anchor="middle">Arm / Handled / Hand</text>
+        <text x="302" y="236" text-anchor="middle">Arm / Handled (W) / Hand</text>
       </g>
 
       <g class="part-btn" data-part="hoft_underliv" onclick="selectPart('hoft_underliv')">
@@ -358,7 +214,7 @@
       <g class="part-btn" data-part="kna" onclick="selectPart('kna')">
         <rect x="256" y="395" width="92" height="26" rx="6"/>
         <line x1="256" y1="408" x2="206" y2="412" stroke="#475569" stroke-width="1.2"/>
-        <text x="302" y="412" text-anchor="middle">Knä</text>
+        <text x="302" y="412" text-anchor="middle">Knä (K)</text>
       </g>
 
       <g class="part-btn" data-part="underben" onclick="selectPart('underben')">
@@ -370,13 +226,17 @@
       <g class="part-btn" data-part="fot" onclick="selectPart('fot')">
         <rect x="256" y="495" width="92" height="26" rx="6"/>
         <line x1="256" y1="508" x2="208" y2="512" stroke="#475569" stroke-width="1.2"/>
-        <text x="302" y="512" text-anchor="middle">Fot / Fotled / Tår</text>
+        <text x="302" y="512" text-anchor="middle">Fot (F) / Fotled / Tår</text>
       </g>
     </svg>
 
     <div class="quick-pills">
-      <button class="pill" data-part="helkropp" onclick="selectPart('helkropp')">Helkropp / Neurologi / AT</button>
-      <button class="pill" data-part="hud" onclick="selectPart('hud')">Alla hudfraser (H, akne, sk)</button>
+      <button class="pill" data-part="helkropp" onclick="selectPart('helkropp')">Helkropp / Neurologi (N) / PS</button>
+      <button class="pill" data-part="hud" onclick="selectPart('hud')">Alla hudfraser (H1–H26)</button>
+      <button class="pill" data-part="medicin" onclick="selectPart('medicin')">Medicin (LKM)</button>
+      <button class="pill" data-part="brev" onclick="selectPart('brev')">Brev till pat (BRV)</button>
+      <button class="pill" data-part="bedomning" onclick="selectPart('bedomning')">Bedömning (BED)</button>
+      <button class="pill" data-part="remiss" onclick="selectPart('remiss')">Remiss (R)</button>
     </div>
   </div>
 
@@ -387,6 +247,7 @@
 
 <script>
 const DATA = {
+  // ========== KROPPSDELAR ==========
   oron: {
     title: "Öron",
     startTip: "Börja med <strong>ör2</strong> eller <strong>ör6</strong> vid normalstatus (retningsfria/ua), eller <strong>ör</strong> vid vax/behandlingsplan.",
@@ -402,192 +263,288 @@ const DATA = {
     ]
   },
   mage: {
-    title: "Mage / Buk & Njurar",
-    startTip: "Börja med <strong>b2</strong> eller <strong>b5</strong> för enkel normalstatus, <strong>b1</strong>/<strong>b3</strong> vid lätt ömhet, eller <strong>b6</strong> för buksmärta-anamnes. (Observera att <strong>b</strong> utan siffra är tom i lexikonet.)",
+    title: "Mage / Buk (B) & Njurar",
+    startTip: "Börja med <strong>B3</strong> eller <strong>B6</strong> för enkel normalstatus, <strong>B1</strong>/<strong>B4</strong> vid lätt ömhet, eller <strong>B7</strong> för buksmärta-anamnes.",
     phrases: [
-      { code: "b2", rec: true, text: "Normalkonfigurerad. Normala tarmljud. Palperas mjuk och oöm. Inga patologiskt palp. resistenser. Ingen dunkömhet över njurloger. Ingen hepato- eller splenomegali." },
-      { code: "b5", rec: true, text: "Palperas mjuk och oöm. Tarmljud finns." },
-      { code: "b1", text: "mjuk och oöm, normal tarmljud, inga palpabla resistenser eller organomegali. Ses sammanfallen. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, men lätt öm umbilikalt vä, inga palpabla resistenser eller organomegali." },
-      { code: "b3", text: "Ses sammanfallen. Inga operationsärr. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, lätt ömmande vid palp i epigastriet men i övrigt oöm, inga palpabla resistenser och ingen palpabel organomegali. Ej dunkömhet över höger arcus eller njurloger." },
-      { code: "b4", text: "Mjuk/symmetrisk, ej banköm över njurar, negativ Murphys och McBurneys. Relaterad smärta med strålning mot vä arkus." },
-      { code: "b6", text: "Återkommande märta i övre delen av magen, som en tyngdkänsla, igår mer kontinuerlig men minskad smärta än tidigare. NRS 5-6. Afebril. Inga kända sjukdomar i botten. Inget trauma mot magen. Inget illamående el kräkn. Ej påverkat allmäntillstånd. Kan sköta magen samt miktera utan problem" },
-      { code: "njur", text: "Ej dunkömhet över höger arcus eller njurloger." },
-      { code: "njur1 / dunk", text: "ej dunkömhet över njurloger" },
+      { code: "B1", text: "mjuk och oöm, normal tarmljud, inga palpabla resistenser eller organomegali." },
+      { code: "B2", text: "Ses sammanfallen. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, men lätt öm umbilikalt vä, inga palpabla resistenser eller organomegali." },
+      { code: "B3", rec: true, text: "Normalkonfigurerad. Normala tarmljud. Palperas mjuk och oöm. Inga patologiskt palp. resistenser. Ingen dunkömhet över njurloger. Ingen hepato- eller splenomegali." },
+      { code: "B4", text: "Ses sammanfallen. Inga operationsärr. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, lätt ömmande vid palp i epigastriet men i övrigt oöm, inga palpabla resistenser och ingen palpabel organomegali. Ej dunkömhet över höger arcus eller njurloger." },
+      { code: "B5", text: "Mjuk/symmetrisk, ej banköm över njurar, negativ Murphys och McBurneys. Relaterad smärta med strålning mot vä arkus." },
+      { code: "B6", rec: true, text: "Palperas mjuk och oöm. Tarmljud finns." },
+      { code: "B7", text: "Återkommande märta i övre delen av magen, som en tyngdkänsla, igår mer kontinuerlig men minskad smärta än tidigare. NRS 5-6. Afebril. Inga kända sjukdomar i botten. Inget trauma mot magen. Inget illamående el kräkn. Ej påverkat allmäntillstånd. Kan sköta magen samt miktera utan problem" },
+      { code: "B8", text: "Ej dunkömhet över njurloger" },
       { code: "UVI", text: "lätt palpömhet suprapubisk, ej dunkömhet över njurloger" }
     ]
   },
   kna: {
-    title: "Knä",
-    startTip: "Börja med <strong>knä</strong> eller <strong>knä3</strong> (vä knä) eller <strong>knä2</strong> / <strong>knää</strong> (hö knä).",
+    title: "Knä (K)",
+    startTip: "Börja med <strong>K1</strong> eller <strong>K6</strong> (vä knä) eller <strong>K4</strong> / <strong>K7</strong> (hö knä).",
     phrases: [
-      { code: "knä", rec: true, text: "Knästatus: Vä Överrörlig ROM ua. Ingen hydrops. Stabil i sidled. Impingement test ua. Knäpper över psoas. Öm troch major." },
-      { code: "knä2", rec: true, text: "Hö knä: Ingen svullnad, rodnad eller felställning. Ingen ömhet över ledspringor, patella eller tibiafästet. Ingen värmeökning. Fullt sträck- och böjförmåga, men smärta i knävecket vid utåtrotation av underbenet i extension. Lachmans test: Negativt. Främre/bakre draglåda: Ingen patologisk laxitet." },
-      { code: "knä2fort.", text: "McMurray: Smärta i knävecket vid utåtrotation av underbenet i extension, men ingen tydlig låsning." },
-      { code: "knä3", text: "Vä knä: Stabilt i sidled. Ingen svullnad, värmeökning, rodnad eller palpömhet. God sträck- och böjförmåga, men smärta över patella vid flexion." },
-      { code: "knää", text: "Höger knä: Ingen svullnad, rodnad eller värmeökning. Palpationsömhet både medialt och lateralt. Ingen rörelseinskränkning, stabil i sidled." },
-      { code: "knä1", text: "HÖ: Mkt stor palpömhet över medial ledspringa. Kan flektera fullt men smärta i ändläget medialt. Mc Murray neg, dock svårt att bedöma Lachman, stabil i sidled." },
-      { code: "knä11", text: "Lokalstatus hö knä: Kraftig valgusställning, lätt svullnad, ömhet medialt, flexion 110-120°, full extension, nedsatt quadricepsstyrka, krepitationer vid rörelse." }
+      { code: "K1", rec: true, text: "Knästatus: Vä Överrörlig ROM ua. Ingen hydrops. Stabil i sidled. Impingement test ua. Knäpper över psoas. Öm troch major." },
+      { code: "K2", text: "HÖ: Mkt stor palpömhet över medial ledspringa. Kan flekterta fullt men smärta i ändläget medialt. Mc Murray neg, dock svårt att bedöma Lachman, stabil i sidled." },
+      { code: "K3", text: "Lokalstatus hö knä: Kraftig valgusställning, lätt svullnad, ömhet medialt, flexion 110-120°, full extension, nedsatt quadricepsstyrka, krepitationer vid rörelse." },
+      { code: "K4", rec: true, text: "Hö knä: Ingen svullnad, rodnad eller felställning. Ingen ömhet över ledspringor, patella eller tibiafästet. Ingen värmeökning. Fullt sträck- och böjförmåga, men smärta i knävecket vid utåtrotation av underbenet i extension. Lachmans test: Negativt. Främre/bakre draglåda: Ingen patologisk laxitet." },
+      { code: "K5", text: "McMurray: Smärta i knävecket vid utåtrotation av underbenet i extension, men ingen tydlig låsning." },
+      { code: "K6", text: "Vä knä: Stabilt i sidled. Ingen svullnad, värmeökning, rodnad eller palpömhet. God sträck- och böjförmåga, men smärta över patella vid flexion." },
+      { code: "K7", text: "Höger knä: Ingen svullnad, rodnad eller värmeökning. Palpationsömhet både medialt och lateralt. Ingen rörelseinskränkning, stabil i sidled." }
     ]
   },
   rygg: {
-    title: "Rygg & Bål",
-    startTip: "Börja alltid med <strong>rygg1</strong> för komplett ryggstatus (själva ordet <em>rygg</em> är tomt i lexikonet).",
+    title: "Rygg & Bål (H)",
+    startTip: "Börja alltid med <strong>rygg1</strong> för komplett ryggstatus, eller <strong>H7</strong> / <strong>H5</strong> vid hudförändring på bål/rygg.",
     phrases: [
       { code: "rygg1", rec: true, text: "Går/står ua. Ingen hälta. Tå/hälgång ua. Huksittning ua. Framåt-och sidoflexion ua. Ej palpöm över kotpelaren eller paravertebrala muskulaturen. Motorik/sensorik ua. Grovkrafter ua. Lasegue negativ. Höfter ua. Bedömning Muskulärt, sannolikt pga felbelastning. Rek sjg" },
       { code: "spänd", text: "Något ökad muskeltonus i bröstrygg" },
-      { code: "böld", text: "har en röd svullnad ca 2x2 cm i diameter med värmeökning och lätt palpömhet vid mellersta delen av ryggraden" },
-      { code: "bältros", text: "har några pustler på rodnad bas ca 4-8 mm stora på bålen (mest vid skulderblad) samt på vä skinka och lårben" },
-      { code: "dermatoskop", text: "I dermatoskop inspekteras flertalet benigna naevus på ryggtavlan, buken, några mindre på armar och ben. Kontrollerat hela huden förutom hårbotten och kalsongregionen. Pat har dock inte noterat något där och kontrollerar själv noga." }
+      { code: "H7", text: "**Böld** – har en röd svullnad ca 2x2 cm i diameter med värmeökning och lätt palpömhet vid mellersta delen av ryggraden" },
+      { code: "H5", text: "**Bältros** – har några pustler på rodnad bas ca 4-8 mm stora på bålen (mest vid skulderblad) samt på vä skinka och lårben" },
+      { code: "H18", text: "**Dermatoskopi** – I dermatoskop inspekteras flertalet benigna naevus på ryggtavlan, buken, några mindre på armar och ben. Kontrollerat hela huden förutom hårbotten och kalsongregionen. Pat har dock inte noterat något där och kontrollerar själv noga." }
     ]
   },
   brost: {
-    title: "Bröstkorg, Hjärta & Lungor",
-    startTip: "Börja med <strong>h1</strong> (hjärta) och <strong>114</strong> eller <strong>14</strong> (lungor) för normalstatus.",
+    title: "Bröstkorg, Hjärta (C) & Lungor (L)",
+    startTip: "Börja med <strong>C2</strong> (hjärta) och <strong>L13</strong> eller <strong>L21</strong> (lungor) för normalstatus.",
     phrases: [
-      { code: "h1", rec: true, text: "Auskulteras med regelbunden, normofrekvent rytm. Rena toner, utan bi- eller blåsljud." },
-      { code: "h / h2 / hh", text: "Regelbunden rytm, normofrekvent. Inga hörbara bi- eller blåsljud." },
-      { code: "h3", text: "Auskulteras med regelbunden rytm, ca 76 slag per minut. Noteras systoliskt blåsljud med PM över apex." },
-      { code: "114", rec: true, text: "Sidlika rena andningsljud." },
-      { code: "115 / 116", text: "Auskulteras med vesikulära andningsljud bilateralt. Ingen krepitation, ronki eller dämpning." },
-      { code: "113", text: "Auskulteras med vesikulära andningsljud bilateralt. Inga rassel eller ronki. Ingen dämpning, ej stridor eller förlängt exspirium." },
-      { code: "15 / 122", text: "Överallt rena andningsljud. Ej samtalsdyspné." },
-      { code: "112", text: "normal andningsljud, inspektion av thorax vid andning: ua, perkussion över lungfälten: ua, har palpömhet över revben på vänster distala delen av bröstkorgs framsida" },
-      { code: "100 / 17", text: "Obstruktiv / väsande bronkljud bilateralt med ronki." },
-      { code: "bröstman", text: "Bröst: Ökad fettvävnad över brösten, palp. utan patol. resistenser." }
+      { code: "C1", text: "regelbunden rytm, inga blåsljud" },
+      { code: "C2", rec: true, text: "Auskulteras med regelbunden, normofrekvent rytm. Rena toner, utan bi- eller blåsljud." },
+      { code: "C3", text: "Regelbunden rytm, normofrekvent. Inga hörbara bi- eller blåsljud." },
+      { code: "C4", text: "Auskulteras med regelbunden rytm, ca 76 slag per minut. Noteras systoliskt blåsljud med PM över apex." },
+      { code: "L1", text: "normal andningsljud, inget biljud" },
+      { code: "L12", text: "Auskulteras med vesikulära andningsljud bilateralt. Inga rassel eller ronki. Ingen dämpning, ej stridor eller förlängt exspirium." },
+      { code: "L13", rec: true, text: "Sidlika rena andningsljud." },
+      { code: "L19", text: "Överallt rena andningsljud ingen samtalsdyspné." },
+      { code: "L21", rec: true, text: "rena andningsljud bilat" },
+      { code: "L22", text: "Överallt rena andningsljud. Ej samtalsdyspné." },
+      { code: "L24", text: "Obstruktiv bild bilateralt med ronki, djup hosta." },
+      { code: "P1", text: "**Bröst** – Bröst: Ökad fettvävnad över brösten, palp. utan patol. resistenser." }
     ]
   },
   huvud: {
-    title: "Huvud, Skalp & Ansikte",
-    startTip: "Börja med <strong>hv</strong> för normalstatus på skalp och ansikte.",
+    title: "Huvud, Skalp & Ansikte (HV / H)",
+    startTip: "Börja med <strong>HV1</strong> för normalstatus på skalp och ansikte, eller <strong>H11</strong> / <strong>H17</strong> vid hudförändring.",
     phrases: [
-      { code: "hv", rec: true, text: "Skalp och ansikte: inspiratoriskt och palpatoriskt utan anmärkning." },
-      { code: "sd", text: "ansikte: har tre välavgränsade ljusbruna hudförändringar med jämn pigmentering, var och en cirka 5 mm i diameter. En av dem finns ovanför höger kind, en annan vid vänster käklinje och den tredje på vänster sida av näsroten." },
-      { code: "H1", text: "har några välavgränsade, ljusbruna hudförändringar på hjässan med jämn pigmentering, storlek cirka 4-8 mm" },
-      { code: "H5", text: "har några hudförändringar med hyperkeratos i olika storlekar med jämn pigmentering på hö tinning." },
-      { code: "akne", text: "mm stora papler på hakan och kinderna, varav vissa är inflammerade och omgivna av rodnad" },
-      { code: "aknel", text: "Flera cirka 5 mm stora papler på panna, bröstkorg och rygg. Vissa förändringar är inflammerade med omgivande rodnad." }
+      { code: "HV1", rec: true, text: "Skalp och ansikte: inspiratoriskt och palpatoriskt utan anmärkning." },
+      { code: "HV2", text: "Huvud-hals och supraklavikulärt, ej palpabla." },
+      { code: "H11", text: "**Naevi** – har några välavgränsade, ljusbruna hudförändringar på hjässan med jämn pigmentering, storlek cirka 4-8 mm" },
+      { code: "H17", text: "**Hyperkeratos** – har några hudförändringar med hyperkeratos i olika storlekar med jämnt pigmentering på hö tinning." },
+      { code: "H2", text: "**Akne** – mm stora papler på hakan och kinderna, varav vissa är inflammerade och omgivna av rodnad" },
+      { code: "H3", text: "**Akne** – Flera cirka 5 mm stora papler på panna, bröstkorg och rygg. Vissa förändringar är inflammerade med omgivande rodnad." }
     ]
   },
   ogon: {
     title: "Ögon",
-    startTip: "Börja med <strong>ög</strong> för normal ögonstatus eller <strong>konj 1</strong> vid ögoninfektion.",
+    startTip: "Börja med <strong>ög</strong> för normal ögonstatus eller <strong>LKM11</strong> (Kloramfenikol) vid ögoninfektion.",
     phrases: [
       { code: "ög", rec: true, text: "Oretade, ej ikteriska." },
-      { code: "konj 1", text: "bedöms som misstänkt bakteriell konjunktivit, rec Kloramfenikol ögondroppar enl. ordination i TC. åvb, hygien råd." },
+      { code: "LKM11", text: "**Kloramfenikol** – bedöms som misstänkt bakteriell konjunktivit, rec Kloramfenikol ögondroppar enl. ordination i TC. åvb, hygien råd." },
       { code: "konjbarn", text: "dagisbarn, pappan är med, har sedan en vecka haft besvär med varig vä öga med tårflöde, har mer kladdigt sekret på morgonen när vaknar. Föräldrar har försökt torka bort varet utan vidare effekt. Mår bra för övrigt.lätt svullet nedre ögonlock, har discharge vid inre ögonvinkeln," },
       { code: "ögl", text: "Din ögonbotten undersökning visar EJ avvikande fynd(retinopati), du ska göra ny ögonbotten undersökning om 2 år." }
     ]
   },
   nasa_mun: {
-    title: "Näsa, Mun & Svalg",
-    startTip: "Börja med <strong>mun</strong> för komplett mun- och svalgstatus och <strong>näsa</strong> för nässtatus.",
+    title: "Näsa, Mun (M) & Svalg",
+    startTip: "Börja med <strong>M1</strong> för komplett mun- och svalgstatus och <strong>näsa</strong> för nässtatus.",
     phrases: [
-      { code: "mun", rec: true, text: "Slemhinnan ses normalfuktad och oretad. Inga förstorade tonsiller och/eller beläggningar. Fritt bakåt. Inget blod eller var på bakre svalgväggen. God tandstatus utan erosioner på emaljen." },
+      { code: "M1", rec: true, text: "Slemhinnan ses normalfuktad och oretad. Inga förstorade tonsiller och/eller beläggningar. Fritt bakåt. Inget blod eller var på bakre svalgväggen. God tandstatus utan erosioner på emaljen." },
       { code: "näsa", rec: true, text: "I septum över medellinjen väsentligen retningsfritt för övrigt. Inspekterar dock ej med optik. Klart sekret." },
       { code: "näsa1", text: "Lätt mängd slemmig sekretion bilat." },
-      { code: "kok", text: "Råd om koksaltlösning nässpray mot täppt i näsan." }
+      { code: "LKM16", text: "**Koksaltlösning** – Råd om koksaltlösning nässpray mot täppt i näsan." }
     ]
   },
   hals: {
-    title: "Hals, Lymfkörtlar & Sköldkörtel",
-    startTip: "Börja med <strong>th2</strong> för sköldkörtel och <strong>hv1</strong> för lymfkörtlar huvud-hals.",
+    title: "Hals, Lymfkörtlar (Y) & Sköldkörtel",
+    startTip: "Börja med <strong>th2</strong> för sköldkörtel och <strong>HV2</strong> för lymfkörtlar huvud-hals.",
     phrases: [
       { code: "th2", rec: true, text: "Palperas ua." },
-      { code: "hv1", rec: true, text: "Huvud-hals och supraklavikulärt, ej palpabla." },
-      { code: "H11", text: "Flera välavgränsade, ljusbruna hudförändringar spridda över hela kroppen. Dessa är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av halsen finns en brun hudförändring, cirka 6 mm i diameter och 4 mm upphöjd, med misstänkt ojämn pigmentering." }
+      { code: "HV2", rec: true, text: "Huvud-hals och supraklavikulärt, ej palpabla." },
+      { code: "H12", text: "**Naevi** – Flera välavgränsade, ljusbruna hudförändringar spridda över hela kroppen. Dessa är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av halsen finns en brun hudförändring, cirka 6 mm i diameter och 4 mm upphöjd, med misstänkt ojämn pigmentering." }
     ]
   },
   axel: {
-    title: "Axel & Armhåla (Axill)",
-    startTip: "Använd <strong>knöl</strong> eller <strong>lymf3</strong> vid resistens i axill, och <strong>bedh</strong> vid halonevus på skuldra.",
+    title: "Axel & Armhåla (Axill) – Y",
+    startTip: "Använd <strong>Y1</strong> eller <strong>Y3</strong> vid resistens i axill, och <strong>H9</strong> vid halonevus på skuldra.",
     phrases: [
-      { code: "knöl", rec: true, text: "Lokalstatus Höger axill: sc palperas en hård, cirka 1 cm stor resistens. Lätt öm, slät och fritt rörlig. Sannolikt aterom/fibrom eller dylikt. Ytliga lymfkörtlar Palperas utan anmärkning - lokoregionalt" },
-      { code: "lymf3", text: "HÖ AXILL: I bakre maxillarlinjen en 2 cm subcutan resistens med lätt palpömhet. Ingen hudrodnad. Ingen fluktuation. Navlar sig vid palp." },
-      { code: "bedh", text: "Aktuellt frisk, sedan sommaren en vit ring runt ett fibrom. Bedömning Halonevus på vä skuldra. Information." },
-      { code: "ak", text: "har röda utslag med förstoppade porer på panna samt över axlar" }
+      { code: "Y1", rec: true, text: "Lokalstatus Höger axill: sc palperas en hård, cirka 1 cm stor resistens. Lätt öm, slät och fritt rörlig. Sannolikt aterom/fibrom eller dylikt. Ytliga lymfkörtlar Palperas utan anmärkning - lokoregionalt" },
+      { code: "Y2", text: "Sannolikt aterom, sitter subkutant. Fritt rörlig. Väsentligen oförändrad sedan 1 år. Patienten eventuellt intresserad av att få denna borttagen. Remiss ultraljud för bedömning och återkopplar efter detta till patient." },
+      { code: "Y3", text: "HÖ AXILL: I bakre maxillarlinjen en 2 cm subcutan resistens med lätt palpömhet. Ingen hudrodnad. Ingen fluktuation. Navlar sig vid palp." },
+      { code: "H9", text: "**Halonevus** – Aktuellt frisk, sedan sommaren en vit ring runt ett fibrom. Bedömning Halonevus på vä skuldra Information." },
+      { code: "H1", text: "**Acne** – har röda utslag med förstoppade porer på panna samt över axlar" }
     ]
   },
   arm_hand: {
-    title: "Överarm, Handled & Hand/Fingrar",
-    startTip: "Börja med <strong>karpal</strong> för hand/handledstest, <strong>handled</strong> för smärtanamnes, eller <strong>nageltrång</strong> / <strong>op</strong> för finger.",
+    title: "Överarm, Handled (W) & Hand/Fingrar",
+    startTip: "Börja med <strong>W2</strong> för hand/handledstest, <strong>W1</strong> för smärtanamnes, eller <strong>nageltrång</strong> / <strong>op</strong> för finger.",
     phrases: [
-      { code: "karpal", rec: true, text: "Tinells tecken neg. Phalens test u a." },
-      { code: "handled", text: "Smärtan uppkommer vid ansträngning men ibland även utan anledning, ej strålning eller domningar i händer, har även haft viss smärta i fotleder, ibland vaknar av smärta i vä handled," },
-      { code: "bedh1", text: "Cirka 5cm stor rodnad hö överarm. Tydlig kantfjällning. Skarp avgränsning. Inget öppet sår. Bedömning Svampinfektion? Skrapar bort hudflagor för DNA-analys, kontakt med pat efter svar." },
+      { code: "W1", rec: true, text: "Smärtan uppkommer vid ansträngning men ibland även utan anledning, ej strålning eller domningar i händer, har även haft viss smärta i fotleder, ibland vaknar av smärta i vä handled," },
+      { code: "W2", rec: true, text: "Tinells tecken neg. Phalens test u a." },
+      { code: "H19", text: "**Svampinfektion?** – Cirka 5cm stor rodnad hö överarm. Tydlig kantfjällning. Skarp avgränsning. Inget öppet sår. Bedömning Svampinfektion? Skrapar bort hudflagor för DNA-analys, kontakt med pat efter svar." },
       { code: "nageltrång", text: "då fingertoppen svullnar och blir spänt, ömmar, blir rodnat och bultar. Nu åter sådan fingersvullnad. Kommit lite var ibland, Afebril, minskad svullnad idag, men fortsatt ömt." },
       { code: "op", text: "I LA och sterila förhållanden fingerblock tages bort en liten glasbit på 4x4 mm. Tryckförband och högläge idag. Informeras om infektionsrisk. Får återkomma vid behov." }
     ]
   },
   hoft_underliv: {
     title: "Höft, Ljumske, Underliv & Ändtarm",
-    startTip: "Börja med <strong>pross</strong> / <strong>pros2</strong> för normal prostata, <strong>reko</strong> / <strong>ändtarm1</strong> för normal rektalpalpation, eller <strong>pen4</strong> för yttre genitalia.",
+    startTip: "Börja med <strong>pross</strong> / <strong>pros2</strong> för normal prostata, <strong>reko</strong> / <strong>ändtarm1</strong> för normal rektalpalpation, eller <strong>H26</strong> för yttre genitalia.",
     phrases: [
       { code: "pross", rec: true, text: "PR: Kan palpera nedre delen av prostatan som palperas drygt normalstor, oöm. utan säkra hårda partier." },
       { code: "pros2", text: "Drygt normalstor, benign prostata. Oöm." },
-      { code: "pros / pros1 / pros3 / pros4", text: "Varianter för förstorad prostata (mjuk/elastisk resp. hård konsistens)." },
       { code: "reko", rec: true, text: "Ändtarmsöppningen inspekteras oretad och utan sår eller annan patologi. Normal sfinktertonus. Rektalslemhinnan palperas slät och utan resistenser. Prostata är normal till storlek och konsistens, inga palpabla knölar. Bevarad mittlinje. Normalfärgad avföring på handsken, inget blod." },
       { code: "ändtarm1", text: "ändtarm: ingen fissur inspekteras vid ändtarmsöppningen, normal rektalpalpation, ej blod på handske, ej hemorrojder." },
-      { code: "rek1 / rek2 / rekol / ändtarm", text: "Varianter med mjuk svullnad kl. 4, 7, 8 eller 12 vid rektalpalpation." },
-      { code: "pen4", rec: true, text: "YG: penis inspekteras ua. Bägge testiklar palperas släta utan smärta. Vänster bitestikel ua. På höger sida tydlig uppdrivning över epididymis, lätt ömmande." },
-      { code: "balanit / pen1", text: "har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." },
-      { code: "pen2 / pen3", text: "Detaljerad status för penis, testiklar och varikocele." },
+      { code: "H26", rec: true, text: "**Balanit** – har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." },
+      { code: "pen4", text: "YG: penis inspekteras ua. Bägge testiklar palperas släta utan smärta. Vänster bitestikel ua. På höger sida tydlig uppdrivning över epididymis, lätt ömmande." },
       { code: "sår", text: "Har fått ett sår på vänster höft efter skav mot sänggrinden. Såret är ytligt hudavskrap. Har även fått en blåsa på klinkan." }
     ]
   },
   lar: {
-    title: "Lår",
-    startTip: "Välj <strong>em</strong> vid misstänkt borrelia-erytem på lår, eller <strong>sår1</strong> vid rivmärken.",
+    title: "Lår (H)",
+    startTip: "Välj <strong>H23</strong> vid misstänkt borrelia-erytem på lår, eller <strong>sår1</strong> vid rivmärken.",
     phrases: [
-      { code: "em", rec: true, text: "på baksidan av vä lår har ett ringform rodnad hudutslag ca 5 cm*12 cm med central avblekning, ej värmeökning." },
+      { code: "H23", rec: true, text: "**Borrelia/erythema migrans** – på baksidan av vä lår har ett ringform rodnad hudutslag ca 5 cm * 12 cm med central avblekning, ej värmeökning." },
       { code: "sår1", text: "Rivlikande rispor till synes under läkning på insidan av vänster lår." },
-      { code: "H1111", text: "lår med misstänkt utseende och ojämn pigmentering cirka 8-12 mm i diameter" }
+      { code: "H14", text: "**Naevi** – lår med misstänkt utseende och ojämn pigmentering cirka 8-12 mm i diameter4" }
     ]
   },
   underben: {
-    title: "Underben & Vad",
-    startTip: "Börja med <strong>ej</strong> eller <strong>ej1</strong> för att dokumentera avsaknad av underbensödem.",
+    title: "Underben & Vad (F / H)",
+    startTip: "Börja med <strong>F3</strong> eller <strong>F4</strong> för att dokumentera avsaknad av underbensödem.",
     phrases: [
-      { code: "ej", rec: true, text: "Ej underbenssvullnad" },
-      { code: "ej1", rec: true, text: "Ingen pittingödem på underben" },
-      { code: "bor", text: "har ett ringformad rött hudutslag på höger vad med klar central" },
+      { code: "F3", rec: true, text: "Ej underbenssvullnad" },
+      { code: "F4", rec: true, text: "Ingen pittingödem på underben" },
+      { code: "H22", text: "**Borrelia/erythema migrans** – har ett ringformad rött hudutslag på höger vad med klar central" },
       { code: "ven", text: "Venös insufficiens" }
     ]
   },
   fot: {
-    title: "Fot, Fotled & Tår",
-    startTip: "Börja alltid med <strong>fot</strong> för komplett perifer cirkulation, sensibilitet och hudstatus på fötterna.",
+    title: "Fot (F), Fotled & Tår",
+    startTip: "Börja alltid med <strong>F1</strong> för komplett perifer cirkulation, sensibilitet och hudstatus på fötterna.",
     phrases: [
-      { code: "fot", rec: true, text: "sensibilitet o vibrationsinne u.a. bilat. Ej torr hud, Inga deformiteter, sår, svullnader, eller ödem, har bra cirkulation bilat. palperbara fotpulsar bilat. inga nagelförändringar." },
-      { code: "fotled", text: "fotknöl malleol laterala mediala" },
+      { code: "F1", rec: true, text: "sensibilitet o vibrationsinne u.a. bilat. Ej torr hud, Inga deformiteter, sår, svullnader, eller ödem, har bra cirkulation bilat. palperbara fotpulsar bilat. inga nagelförändringar." },
+      { code: "F2", text: "fotknöl malleol laterala mediala" },
       { code: "nagel", text: "har missfärgad, skörd och förtjockad nagel mest på dig 4, 5" },
       { code: "nagel1", text: "Tånaglar i hö fot uppvisar uttalad missfärgning och dystrofi. Nageln på dig I visar mörkbrun till svart subungual missfärgning. Dig II och V är gulaktigt missfärgade, förtjockade och oregelbundna i kanten med smulig nagelstruktur" },
       { code: "nagelsvamp", text: "Tånaglarna uppvisar uttalad onykodystrofi med förtjockade, missfärgade och oregelbundna nagelplattor. Färgskiftningar mot gulbrunt samt tecken på subungual hyperkeratos förekommer. Nagelplattorna är delvis upphöjda och har ojämn yta. Mest uttalad besvär i vänster fot" }
     ]
   },
   helkropp: {
-    title: "Helkroppsstatus, Neurologi & Allmäntillstånd",
-    startTip: "Börja med <strong>status</strong> för samlat kroppsstatus, <strong>n0</strong> / <strong>n8</strong> för neurologstatus, och <strong>01</strong> för allmäntillstånd.",
+    title: "Helkroppsstatus, Neurologi (N), Psykiatri (PS) & Allmäntillstånd",
+    startTip: "Börja med <strong>status</strong> för samlat kroppsstatus, <strong>N2</strong> / <strong>N5</strong> för neurologstatus, och <strong>01</strong> för allmäntillstånd.",
     phrases: [
       { code: "status", rec: true, text: "Allmäntillstånd Gott och opåverkat. Hjärta-kärl Regelbunden rytm, inga bi- eller blåsljud. Lungor Vesikulära andningsljud. Inga rassel eller ronki. Nervsystem Pupillreflexer för ljus samt ögonrörelser utan anmärkning. Sensorik och motorik ansikte samt extremiteter utan anmärkning. Reflexer ne" },
       { code: "01", rec: true, text: "Gott, opåv. resonerar adekvat. Inga benödem. Perifer saturation 98%." },
       { code: "00", text: "opåv, cor-pulm fys ua" },
-      { code: "n0", rec: true, text: "Likstora pupiller som reagerar utan anmärkning för ljus, ögonmotorik och synfält bilateralt utan anmärkning. Orienterad x 3. Gång och balans är normala, Babinski föreligger ej. Patienten uppvisar normal styrka i alla fyra extremiteter.Reflexer ua, ej nackstelhet." },
-      { code: "n8", text: "Pupiller reagerar u.a. för direkt och indirekt ljus. Ej nackstyv. Grasset negativ. Finger-näs u.a. Sensibilitet ansikte, övre och nedre extremiteter är u.a. Normal grov kraft övre och nedre extremiteter. Häl-knä, diadokokinesi är u.a. Rombergs negativ." },
-      { code: "n / n00 / n10–n12 / n2–n7", text: "Flera varianter av utökat neurolog- och kranialnervsstatus i lexikonet." }
+      { code: "N1", text: "Otoneurologi: pupiller likstora, reagerar lika på ljus och konvergens. Finger-näs, diadochokinesis och finfinger motorik u.a. Grassé, Rhomberg liksom skärpt Rhomberg u.a. Blindgång på linje u.a." },
+      { code: "N2", rec: true, text: "Likstora pupiller som reagerar utan anmärkning för ljus, ögonmotorik och synfält bilateralt utan anmärkning. Orienterad x 3. Gång och balans är normala, Babinski föreligger ej. Patienten uppvisar normal styrka i alla fyra extremiteter.Reflexer ua, ej nackstelhet." },
+      { code: "N5", text: "Pupiller lika stora, direkt och indirekt reaktion vid ljus utan anmärkning. Ingen nystagmus. Ingen nackstyvhet. Babinski föreligger ej. Finger-näs utan anmärkning. Gångtest utan anmärkning. Normal kraft i övre och nedre extremiteter med reflexer som är liksidiga. Romberg utan anmärkning." },
+      { code: "N7", text: "Normal pupillreaktion för direkt och indirekt ljus. Ingen nystagmus. Inget dubbelseende. Synfält u a. Sensibilitet och motorik i ansiktet u a. Normal kraft i övre och nedre extremiteter med reflexer som är liksidiga och lättutlösta. Babinski föreligger ej. Sensibilitet för beröring, temperatur, stic" },
+      { code: "PS2", text: "**HAD** – HAD för ångest: /21 p HAD för depression: /21 p" },
+      { code: "PS3", text: "**Escitalopram** – Sätts nu in på Escitalopram med dosen 10mg dagligen, informeras noggrant. Bokas åb tid till kollega för utvärdering inom 4-5v. Därefter ställningstagande till fortsatt KBT" },
+      { code: "PS4", text: "**Fluoxetin** – förklaras för pat olika behandlings allternativ, pat vill börja med medicinbehandling, Rec för Fluoxetin 20mg 1x1, förklaras även biverkningar och effekten av medicin, åb om 6v för uppföljning och ny bedömning" }
     ]
   },
   hud: {
-    title: "Alla Hudfraser (H-serien, naevus, keratoser)",
-    startTip: "Börja med <strong>H</strong> för enstaka benign förändring eller <strong>H4</strong> för flertal benigna nevus på bålen.",
+    title: "Alla Hudfraser (H1–H26)",
+    startTip: "Börja med <strong>H10</strong> för enstaka benign förändring eller <strong>H16</strong> för flertal benigna nevus på bålen.",
     phrases: [
-      { code: "H", rec: true, text: "har en välavgränsat ljusbrunt hudförändring med jämnt pigmentering ca 1 cm i diameter" },
-      { code: "H4", rec: true, text: "Flertal benigna nevus på bålen. En keratos i vä ljumske Bedömning Benigna, lugnande besked." },
-      { code: "H2", text: "Helt oretad nuläget, inga tecken till dermografism." },
-      { code: "H3", text: "har några välavgränsade ljusbruna hudförändringar med jämnt pigmentering ca 1-2 cm i diameter och 1-2 mm upphöjda" },
-      { code: "H11", text: "Flera välavgränsade, ljusbruna hudförändringar spridda över hela kroppen. Dessa är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av halsen finns en brun hudförändring, cirka 6 mm i diameter och 4 mm upphöjd, med misstänkt ojämn pigmentering." },
-      { code: "H111", text: "Flera välavgränsade, ljusbruna hudförändringar är spridda över hela kroppen. De flesta är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av ansiktet finns en brun hudförändring, samt en liknande på framsidan av bröstkorgen, en på ryggen och en på framsidan av vänster" },
-      { code: "fibrom", text: "Tre välavgränsade, ljusbruna hudförändringar med jämn pigmentering. En på magen, en i vänster armhåla och en under BH-bandet på höger sida. Storlek cirka 3-5 mm, upphöjda cirka 4-5 mm." },
-      { code: "sk / sk1", text: "seborroisk keratos / seborroiska keratoser" }
+      { code: "H1", text: "**Acne** – har röda utslag med förstoppade porer på panna samt över axlar" },
+      { code: "H2", text: "**Akne** – mm stora papler på hakan och kinderna, varav vissa är inflammerade och omgivna av rodnad" },
+      { code: "H3", text: "**Akne** – Flera cirka 5 mm stora papler på panna, bröstkorg och rygg. Vissa förändringar är inflammerade med omgivande rodnad." },
+      { code: "H4", text: "**Basa** – En röd hudförändring med en liten sårskorpa i mitten, cirka 1 cm i diameter." },
+      { code: "H5", text: "**Bältros** – har några pustler på rodnad bas ca 4-8 mm stora på bålen (mest vid skulderblad) samt på vä skinka och lårben" },
+      { code: "H6", text: "**Bältros** – har ett cirka 2 cm stort erytematöst hudutslag med några små, millimeterstora blåsor inom det affekterade området." },
+      { code: "H7", text: "**Böld** – har en röd svullnad ca 2x2 cm i diameter med värmeökning och lätt palpömhet vid mellersta delen av ryggraden" },
+      { code: "H8", text: "**Fibrom** – Tre välavgränsade, ljusbruna hudförändringar med jämn pigmentering. En på magen, en i vänster armhåla och en under BH-bandet på höger sida. Storlek cirka 3-5 mm, upphöjda cirka 4-5 mm." },
+      { code: "H9", text: "**Halonevus** – Aktuellt frisk, sedan sommaren en vit ring runt ett fibrom. Bedömning Halonevus på vä skuldra Information." },
+      { code: "H10", rec: true, text: "**Naevus** – har en välavgränsat ljusbrunt hudförändring med jämnt pigmentering ca 1 cm i diameter" },
+      { code: "H11", text: "**Naevi** – har några välavgränsade, ljusbruna hudförändringar på hjässan med jämn pigmentering, storlek cirka 4-8 mm" },
+      { code: "H12", text: "**Naevi** – Flera välavgränsade, ljusbruna hudförändringar spridda över hela kroppen. Dessa är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av halsen finns en brun hudförändring, cirka 6 mm i diameter och 4 mm upphöjd, med misstänkt ojämn pigmentering." },
+      { code: "H13", text: "**Naevi** – Flera välavgränsade, ljusbruna, hudförändringar är spridda över hela kroppen. De flesta är homogent pigmenterade och varierar i storlek mellan 2 och 12 mm. På höger sida av ansiktet finns en brun hudförändring, samt en liknande på framsidan av bröstkorgen, en på ryggen och en på framsidan av vänster" },
+      { code: "H14", text: "**Naevi** – lår med misstänkt utseende och ojämn pigmentering cirka 8-12 mm i diameter4" },
+      { code: "H15", text: "**Naevi** – har några välavgränsade ljusbruna hudförändringar med jämnt pigmentering ca 1-2 cm i diameter och 1-2 mm upphöjda" },
+      { code: "H16", rec: true, text: "**Benigna nevus/keratos** – Flertal benigna nevus på bålen. En keratos i vä ljumske Bedömning Benigna, lugnande besked." },
+      { code: "H17", text: "**Hyperkeratos** – har några hudförändringar med hyperkeratos i olika storlekar med jämnt pigmentering på hö tinning." },
+      { code: "H18", text: "**Dermatoskopi** – I dermatoskop inspekteras flertalet benigna naevus på ryggtavlan, buken, några mindre på armar och ben. Kontrollerat hela huden förutom hårbotten och kalsongregionen. Pat har dock inte noterat något där och kontrollerar själv noga." },
+      { code: "H19", text: "**Svampinfektion?** – Cirka 5cm stor rodnad hö överarm. Tydlig kantfjällning. Skarp avgränsning. Inget öppet sår. Bedömning Svampinfektion? Skrapar bort hudflagor för DNA-analys, kontakt med pat efter svar." },
+      { code: "H20", text: "**Urtikaria/klåda** – Oklar klåda med urtikaria som kommer plötsligt, flera gånger om dagen. Debuterade för två månader sedan. Ingen tydligt utlösande orsak. Frisk i övrigt." },
+      { code: "H21", text: "**Dermografism** – Helt oretad nuläget, inga tecken till dermografism." },
+      { code: "H22", text: "**Borrelia/erythema migrans** – har ett ringformad rött hudutslag på höger vad med klar central" },
+      { code: "H23", text: "**Borrelia/erythema migrans** – på baksidan av vä lår har ett ringform rodnad hudutslag ca 5 cm * 12 cm med central avblekning, ej värmeökning." },
+      { code: "H24", text: "**Borrelia** – Bedöms som Borrelia infektion med singelerytem utan feber, recept för Kåvepenin enligt ordination i TC." },
+      { code: "H25", text: "**Borrelia** – Hej! Ditt provsvar är normalt, det visar bara antikroppar som är kvar efter en tidigare genomgången infektion vilket betyder att du inte har borrelia infektion längre. En kopia av svaret bifogas för din kännedom. Med vänlig hälsning Yousef Nejad Läkare" },
+      { code: "H26", text: "**Balanit** – har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." }
+    ]
+  },
+  medicin: {
+    title: "Medicin (LKM1–LKM19)",
+    startTip: "Börja med <strong>LKM14</strong> för läkemedelslista, eller sök på preparatnamn.",
+    phrases: [
+      { code: "LKM1", text: "**Citodon** – 1-2 tabletter vid behov vid svår smärta.. Max 4 st per dygn OBS! Ej ta Alvedon samtidigt. Citodon innehåller maxdos Alvedon. beroenderisk." },
+      { code: "LKM2", text: "**Coc** – 5-10 ml 3-4 gånger dagligen mot torrhosta" },
+      { code: "LKM3", text: "**D-vitamin** – Ditt röntgensvar visar ingen skelettskada, ditt provsvar visar låg d-vitamin värde. Jag skickar recept till apoteket för medicin som heter Detremin droppar(8 uttag), du kan ta 3 droppar dagligen i samband med kost som innehåller kalcium(mjölkprodukter), behandlingstiden är 6 månader, därefter hö" },
+      { code: "LKM4", text: "**B12** – provsvar visar normal B12-vitamin värde, du kan sluta med Behepan tablett som medicin men fortfarande du kan köpa den receptfritt och ta 1 tablett 2 dagar per vecka som förebyggande syfte." },
+      { code: "LKM5", text: "**Escitalopram** – Sätts nu in på Escitalopram med dosen 10mg dagligen, informeras noggrant. Bokas åb tid till kollega för utvärdering inom 4-5v. Därefter ställningstagande till fortsatt KBT" },
+      { code: "LKM6", text: "**Fluoxetin** – förklaras för pat olika behandlings allternativ, pat vill börja med medicinbehandling, Rec för Fluoxetin 20mg 1x1, förklaras även biverkningar och effekten av medicin, åb om 6v för uppföljning och ny bedömning" },
+      { code: "LKM7", text: "**Levaxin** – Svar på din sköldkörtel prov har kommit. Allting var normalt. Du kan fortsätta med nuvarande Levaxin ordination." },
+      { code: "LKM8", text: "**Levaxin/hypotyros** – levaxinbehandlad hypotyreos" },
+      { code: "LKM9", text: "**Levaxin** – - Vänligen gå till laboratoriet och ta prover en vecka före besöket. (laboratoriet har lunchstängt 12-13). Obs. Ta EJ Levaxin innan provtagning!" },
+      { code: "LKM10", text: "**Kåvepenin** – Bedöms som Borrelia infektion med singelerytem utan feber, recept för Kåvepenin enligt ordination i TC." },
+      { code: "LKM11", text: "**Kloramfenikol** – bedöms som misstänkt bakteriell konjunktivit, rec Kloramfenikol ögondroppar enl. ordination i TC. åvb, hygien råd." },
+      { code: "LKM12", text: "**Naproxen/Sumatriptan** – Diskuterar med dr Westerberg. Bedöms som migrän kombinerat med spänningshuvudvärk. Förskriver Naproxen att tas i större dos vid begynnande känning på migrän samt förskriver Sumatriptan att ta om detta ej har effekt. Rekommenderar kontakt med sjukgymnast för den övriga huvudvärken som bedöms vara spä" },
+      { code: "LKM13", text: "**Quetiapin** – Pts husläkare har pt under uppsikt. Man kan på sikt överväga Quetiapin i lågdos? Recept förnyas, pt har tid förr uppföljning om 1mån. Gen info, REK vb/förvärring" },
+      { code: "LKM14", rec: true, text: "**Läkemedelslista** – se läkemedelsmodulen i Take Care Lkm-listan är uppdaterad med hänsyn till indikation, dos, ålder samt njurfunktion och innehåller inga ogynnsamma interaktioner. Lkm-listan är genomgången med patienten." },
+      { code: "LKM15", text: "**Förskrivningskollen** – förskrivningskollen" },
+      { code: "LKM16", text: "**Koksaltlösning** – Råd om koksaltlösning nässpray mot täppt i näsan." },
+      { code: "LKM17", text: "**Mol** – 15 ml 3-4 gånger per dygn mot slemhosta" },
+      { code: "LKM18", text: "**Behandling** – kan fortsätta med behandlingen tills kurensslut" },
+      { code: "LKM19", text: "**Biverkningar** – ej haft biverkningar av behandlingen." }
+    ]
+  },
+  brev: {
+    title: "Brev till patient (BRV1–BRV14)",
+    startTip: "Börja med <strong>BRV7</strong> för provtagningsinstruktion, eller sök på innehåll.",
+    phrases: [
+      { code: "BRV1", text: "Hej! Ditt provsvar är normalt, det visar bara antikroppar som är kvar efter en tidigare genomgången infektion vilket betyder att du inte har borrelia infektion längre. En kopia av svaret bifogas för din kännedom. Med vänlig hälsning Yousef Nejad Läkare" },
+      { code: "BRV2", text: "Det INTE visar Covid-19 infektion." },
+      { code: "BRV3", text: "Svar på ditt prover har kommit och INTE visar Covid-19 infektion." },
+      { code: "BRV4", text: "Ditt röntgensvar visar ingen skelettskada, ditt provsvar visar låg d-vitamin värde. Jag skickar recept till apoteket för medicin som heter Detremin droppar(8 uttag), du kan ta 3 droppar dagligen i samband med kost som innehåller kalcium(mjölkprodukter), behandlingstiden är 6 månader, därefter hö" },
+      { code: "BRV5", text: "Svar på din sköldkörtel prov har kommit. Allting var normalt. Du kan fortsätta med nuvarande Levaxin ordination." },
+      { code: "BRV6", text: "provsvar visar normal B12-vitamin värde, du kan sluta med Behepan tablett som medicin men fortfarande du kan köpa den receptfritt och ta 1 tablett 2 dagar per vecka som förebyggande syfte." },
+      { code: "BRV7", rec: true, text: "- Vänligen gå till laboratoriet och ta fastande blodprover 3-4 dagar före besöket. (laboratoriet har lunchstängt 12-13) Ha även morgonurin med dig!" },
+      { code: "BRV8", text: "- Vänligen gå till laboratoriet och ta fastande blodprover 3-4 dagar före besöket. (laboratoriet har lunchstängt 12-13) Ha även morgonurin med dig! Ta EJ Levaxin inför provtagning!" },
+      { code: "BRV9", text: "- Vänligen gå till laboratoriet och ta fastande prover en vecka före besöket. (laboratoriet har lunchstängt 12-13). Ha även morgonurin med dig!" },
+      { code: "BRV10", text: "- Vänligen gå till laboratoriet och ta prover en vecka före besöket. (laboratoriet har lunchstängt 12-13). Obs. Ta EJ Levaxin innan provtagning!" },
+      { code: "BRV11", text: "Om du känner dig akut dålig måste du åka till en psykiatrisk akutmottagning. Jag kan tipsa om att ringa mobila akutteamet på telefonnummer 08-123 484 00, de har öppet mellan 08.00 och 22.00 varje dag och kan göra hembesök." },
+      { code: "BRV12", text: "Uppmanar patienten att söka akuten vid tecken på blödning av något slag." },
+      { code: "BRV13", text: "Blodsocker är lite för högt, man bör ta en kompletterande prover för att utesluta diabetes. Prover är beställda. Vänligen ringa kundtjänst Unilabs 0771-407040 för att beställa tid. Du kommer till labb utan frukost, efter fastande prov, tar du 75 g socker, nytt blodprov om 2 timma efter sockerlast" },
+      { code: "BRV14", text: "Prov ska tas innan kl 10." }
+    ]
+  },
+  bedomning: {
+    title: "Bedömning (BED1–BED12)",
+    startTip: "Börja med <strong>BED1</strong> för lugnande besked, eller sök på symtom.",
+    phrases: [
+      { code: "BED1", rec: true, text: "Lugnande besked, aktiv expektans och åter vb/förvärring." },
+      { code: "BED2", text: "Pts husläkare har pt under uppsikt. Man kan på sikt överväga Quetiapin i lågdos? Recept förnyas, pt har tid förr uppföljning om 1mån. Gen info, REK vb/förvärring" },
+      { code: "BED3", text: "Aktuellt frisk, sedan sommaren en vit ring runt ett fibrom. Bedömning Halonevus på vä skuldra Information." },
+      { code: "BED4", text: "Cirka 5cm stor rodnad hö överarm. Tydlig kantfjällning. Skarp avgränsning. Inget öppet sår. Bedömning Svampinfektion? Skrapar bort hudflagor för DNA-analys, kontakt med pat efter svar." },
+      { code: "BED5", text: "Oklar klåda med urtikaria som kommer plötsligt, flera gånger om dagen. Debuterade för två månader sedan. Ingen tydligt utlösande orsak. Frisk i övrigt." },
+      { code: "BED6", text: "Flertal benigna nevus på bålen. En keratos i vä ljumske Bedömning Benigna, lugnande besked." },
+      { code: "BED7", text: "Ut bedömer relativt låg risk. Ibland tankar om att det vore lika bra om något händer/om hon dör. Inga suicidtankar eller planer. Hindrad av tankar på barnen (kan inte vara så egoistisk gentemot barnen" },
+      { code: "BED8", text: "HAD för ångest: /21 p HAD för depression: /21 p" },
+      { code: "BED9", text: "Diskuterar med dr Westerberg. Bedöms som migrän kombinerat med spänningshuvudvärk. Förskriver Naproxen att tas i större dos vid begynnande känning på migrän samt förskriver Sumatriptan att ta om detta ej har effekt. Rekommenderar kontakt med sjukgymnast för den övriga huvudvärken som bedöms vara spä" },
+      { code: "BED10", text: "Bedöms som Borrelia infektion med singelerytem utan feber, recept för Kåvepenin enligt ordination i TC." },
+      { code: "BED11", text: "bedöms som misstänkt bakteriell konjunktivit, rec Kloramfenikol ögondroppar enl. ordination i TC. åvb, hygien råd." },
+      { code: "BED12", text: "I stort oförändrat mående." }
+    ]
+  },
+  remiss: {
+    title: "Remiss (R1–R5)",
+    startTip: "Börja med <strong>R3</strong> vid misstanke om revbensskada, eller sök på remissändamål.",
+    phrases: [
+      { code: "R1", text: "(För uppföljning enligt remiss från )" },
+      { code: "R2", text: "Sannolikt aterom, sitter subkutant. Fritt rörlig. Väsentligen oförändrad sedan 1 år. Patienten eventuellt intresserad av att få denna borttagen. Remiss ultraljud för bedömning och återkopplar efter detta till patient." },
+      { code: "R3", rec: true, text: "Vid misstanke om multipel revbensskada eller hos allmänpåverkade patienter görs en lungröntgen med frågeställning frakturer eller pneumo-/hemotorax." },
+      { code: "R4", text: "Kopia av sjukskrivning" },
+      { code: "R5", text: "ärende 1177/teleQ, årskontroll, prov innan(bokas istället för ssk)" }
     ]
   }
 };
@@ -606,6 +563,10 @@ function selectPart(partKey) {
 function renderPart(partKey) {
   const item = DATA[partKey];
   const panel = document.getElementById('phrasesPanel');
+  if (!item) {
+    panel.innerHTML = `<div class="panel-header"><h2>Ingen data</h2></div><p>Ingen sektion hittades.</p>`;
+    return;
+  }
   let html = `
     <div class="panel-header">
       <h2>${item.title}</h2>
