@@ -237,6 +237,7 @@
       <button class="pill" data-part="brev" onclick="selectPart('brev')">Brev till pat (BRV)</button>
       <button class="pill" data-part="bedomning" onclick="selectPart('bedomning')">Bedömning (BED)</button>
       <button class="pill" data-part="remiss" onclick="selectPart('remiss')">Remiss (R)</button>
+      <button class="pill" data-part="admin" onclick="selectPart('admin')">Administrativa/övriga</button>
     </div>
   </div>
 
@@ -545,6 +546,53 @@ const DATA = {
       { code: "R3", rec: true, text: "Vid misstanke om multipel revbensskada eller hos allmänpåverkade patienter görs en lungröntgen med frågeställning frakturer eller pneumo-/hemotorax." },
       { code: "R4", text: "Kopia av sjukskrivning" },
       { code: "R5", text: "ärende 1177/teleQ, årskontroll, prov innan(bokas istället för ssk)" }
+    ]
+  },
+  // ========== NY SEKTION: ADMINISTRATIVA/ÖVRIGA ==========
+  admin: {
+    title: "Administrativa/övriga (behållna oförändrade)",
+    startTip: "Sök på förkortning eller text. Dessa fraser är administrativa och hör inte till en specifik kroppsdel.",
+    phrases: [
+      { code: "<", text: "771349" },
+      { code: "0", text: "°C" },
+      { code: "15", text: "Pat är uppsatt på 15 min tid" },
+      { code: "24", text: "Tacksam om du skicka meddelande till mig när 24h bltr är klar så jag kallar pat senare om behövs!" },
+      { code: "a", text: "6HRD/" },
+      { code: "ab", text: "absolutvärde" },
+      { code: "ant", text: "anteckning" },
+      { code: "barn", text: "ej haft feber, äter och sover ua. Har normal miktion och avföring." },
+      { code: "barn1", text: "Kontaktorsak Andningsbesvär. Socialt Första barnet till sammanboende föräldrar. Grav./ nyföddhetsperiod Normal graviditet, föddes vecka 41+0. Utdragen förlossning som efter 26 timmars värkarbete slutade i akut kejsarsnitt på grund av att mammas bäcken var för trångt. Patienten mådde dock bra u" },
+      { code: "bs", text: "Besvärande symtom? Smärta. andnöd, rosslighet, oro/ångets, illamående/kräkningar, förstoppning/diarré, problem i munhålan, hicka, hosta, klåda?" },
+      { code: "dagis", text: "förskolebarn" },
+      { code: "dem", text: "Utredning kognitiv funktionsnedsättning" },
+      { code: "diassk", text: "diabetes ssk" },
+      { code: "drog1", text: "Inget missbruk" },
+      { code: "drog2", text: "Noll alkohol, tobak eller droger." },
+      { code: "drog3", text: "Aldrig druckit eller rökt. Inga droger." },
+      { code: "enl", text: "enl. ordination i TC." },
+      { code: "ev", text: "eventuella" },
+      { code: "fel", text: "FELSLAG/DUBBELNOTAT vg bortse från denna anteckning" },
+      { code: "fom", text: "f.o.m" },
+      { code: "för", text: "Vänligen kalla patienten i förtur." },
+      { code: "förl", text: "normal vaginal förlossning utan komplikationer" },
+      { code: "gyn", text: "Hornstull gyn mott: 086688722 Elivia Clinic: 01077711 00 Gyn Stockholm: 0812075500 Octavia kliniken (akut mott teltid: 08-09): 073- 530 42 69 Considra Drottning g 101. 0812051400 Sergelkliniken 086442855 (hormoner) Femcare Gynekologi klimakterie besv, urinläckag, framfall,08-52516053" },
+      { code: "gä", text: "0812339150" },
+      { code: "har", text: "har sprungit för att hinna till besöket" },
+      { code: "htn", text: "hypertoni" },
+      { code: "htn1", text: "högt blodtryck" },
+      { code: "häl", text: "Hälsningar Naser" },
+      { code: "hör", text: "Hör av sig däremellan vid behov." },
+      { code: "i", text: "inga kända sjukdomar" },
+      { code: "jnla", text: "journal anteckning" },
+      { code: "jobb", text: "Sambo, inga barn, arbetar på kontor med inslag av fysiska uppgifter." },
+      { code: "kj", text: "kontorsjobb" },
+      { code: "kollega", text: "Se löpande journal. Pt som följs av kollega." },
+      { code: "konjbarn", text: "dagisbarn, pappan är med, har sedan en vecka haft besvär med varig vä öga med tårflöde, har mer kladdigt sekret på morgonen när vaknar. Föräldrar har försökt torka bort varet utan vidare effekt. Mår bra för övrigt.lätt svullet nedre ögonlock, har discharge vid inre ögonvinkeln," },
+      { code: "kvar", text: "kvarstående besvär" },
+      { code: "m", text: "µg" },
+      { code: "ma", text: "Hej Marie! Tacksam om pat kallas för samtalsterapi! Hälsningar Naser" },
+      { code: "mik", text: "Inga besvär med miktion och elimination." },
+      { code: "mvh", text: "Med vänliga hälsningar Yousef Nejad Specialist i allmänmedicin" }
     ]
   }
 };
