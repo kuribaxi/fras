@@ -107,9 +107,48 @@
   }
   .copy-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
   .phrase-text { margin: 0; font-size: 0.95rem; white-space: pre-wrap; color: #0f172a; }
+
+  /* Lösenordsskydd */
+  .lock-overlay {
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+  }
+  .lock-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 32px 28px; max-width: 380px; width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12); text-align: center;
+  }
+  .lock-box h2 { margin: 0 0 8px; color: var(--primary-dark); font-size: 1.2rem; }
+  .lock-box p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+  .lock-box input {
+    width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border);
+    font-size: 1rem; outline: none; margin-bottom: 12px;
+  }
+  .lock-box input:focus { border-color: var(--primary); }
+  .lock-box button {
+    width: 100%; padding: 11px; border: none; border-radius: 8px;
+    background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700;
+    cursor: pointer;
+  }
+  .lock-box button:hover { background: var(--primary-dark); }
+  .lock-error { color: #b91c1c; font-size: 0.88rem; margin-top: 10px; min-height: 1.2em; }
+  .app-hidden { display: none !important; }
 </style>
 </head>
 <body>
+
+<div class="lock-overlay" id="lockOverlay">
+  <div class="lock-box">
+    <h2>Lösenordsskyddad sida</h2>
+    <p>Ange lösenord för att få åtkomst till fraslexikonet.</p>
+    <input type="password" id="lockInput" placeholder="Lösenord" autocomplete="off">
+    <button onclick="unlock()">Lås upp</button>
+    <div class="lock-error" id="lockError"></div>
+  </div>
+</div>
+
+<div id="app" class="app-hidden">
 
 <header>
   <div>
@@ -232,6 +271,39 @@
 </div>
 
 <script>
+// ========== LÖSENORDSSKYDD ==========
+const PASSWORD = "13491349";
+
+function unlock() {
+  const input = document.getElementById('lockInput');
+  const error = document.getElementById('lockError');
+  if (input.value === PASSWORD) {
+    document.getElementById('lockOverlay').style.display = 'none';
+    document.getElementById('app').classList.remove('app-hidden');
+    sessionStorage.setItem('fraslexikon_unlocked', '1');
+    selectPart('oron');
+  } else {
+    error.textContent = "Fel lösenord. Försök igen.";
+    input.value = '';
+    input.focus();
+  }
+}
+
+document.getElementById('lockInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') unlock();
+});
+
+// Om redan upplåst i denna session, visa appen direkt
+window.addEventListener('DOMContentLoaded', function() {
+  if (sessionStorage.getItem('fraslexikon_unlocked') === '1') {
+    document.getElementById('lockOverlay').style.display = 'none';
+    document.getElementById('app').classList.remove('app-hidden');
+    selectPart('oron');
+  } else {
+    document.getElementById('lockInput').focus();
+  }
+});
+
 const DATA = {
   // ========== KROPPSDELAR (befintliga + kompletterade) ==========
   oron: {
@@ -939,7 +1011,7 @@ function handleSearch() {
   panel.innerHTML = html;
 }
 
-selectPart('oron');
 </script>
+</div><!-- /#app -->
 </body>
 </html>
