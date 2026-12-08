@@ -127,7 +127,6 @@
     <p class="hint">Klicka på en del på kroppen eller knapparna nedan</p>
 
     <svg class="body-map" viewBox="0 0 360 560" xmlns="http://www.w3.org/2000/svg">
-      <!-- Kroppens silhuett -->
       <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="2">
         <circle cx="180" cy="52" r="28"/>
         <rect x="168" y="78" width="24" height="22" rx="6"/>
@@ -138,91 +137,76 @@
         <path d="M184,295 L222,295 L218,415 L216,515 L192,515 L188,415 Z"/>
       </g>
 
-      <!-- Klickbara zoner – mappar mot nya serier -->
       <g class="part-btn" data-part="huvud" onclick="selectPart('huvud')">
         <rect x="12" y="14" width="102" height="26" rx="6"/>
         <line x1="114" y1="27" x2="165" y2="38" stroke="#475569" stroke-width="1.2"/>
         <text x="63" y="31" text-anchor="middle">Huvud / Ansikte (HV)</text>
       </g>
-
       <g class="part-btn" data-part="ogon" onclick="selectPart('ogon')">
         <rect x="12" y="48" width="84" height="26" rx="6"/>
         <line x1="96" y1="61" x2="170" y2="48" stroke="#475569" stroke-width="1.2"/>
         <text x="54" y="65" text-anchor="middle">Ögon</text>
       </g>
-
       <g class="part-btn" data-part="oron" onclick="selectPart('oron')">
         <rect x="256" y="26" width="92" height="26" rx="6"/>
         <line x1="256" y1="39" x2="207" y2="52" stroke="#475569" stroke-width="1.2"/>
         <text x="302" y="43" text-anchor="middle">Öron</text>
       </g>
-
       <g class="part-btn" data-part="nasa_mun" onclick="selectPart('nasa_mun')">
         <rect x="256" y="60" width="92" height="26" rx="6"/>
         <line x1="256" y1="73" x2="185" y2="63" stroke="#475569" stroke-width="1.2"/>
         <text x="302" y="77" text-anchor="middle">Näsa / Mun (M)</text>
       </g>
-
       <g class="part-btn" data-part="hals" onclick="selectPart('hals')">
         <rect x="256" y="94" width="92" height="26" rx="6"/>
         <line x1="256" y1="107" x2="186" y2="90" stroke="#475569" stroke-width="1.2"/>
         <text x="302" y="111" text-anchor="middle">Hals / Lymf (Y)</text>
       </g>
-
       <g class="part-btn" data-part="axel" onclick="selectPart('axel')">
         <rect x="12" y="90" width="96" height="26" rx="6"/>
         <line x1="108" y1="103" x2="132" y2="112" stroke="#475569" stroke-width="1.2"/>
         <text x="60" y="107" text-anchor="middle">Axel / Armhåla (Y)</text>
       </g>
-
       <g class="part-btn" data-part="brost" onclick="selectPart('brost')">
         <rect x="12" y="132" width="104" height="28" rx="6"/>
         <line x1="116" y1="146" x2="165" y2="146" stroke="#475569" stroke-width="1.2"/>
         <text x="64" y="150" text-anchor="middle">Bröst / Hjärta (C) / Lunga (L)</text>
       </g>
-
       <g class="part-btn" data-part="mage" onclick="selectPart('mage')">
         <rect x="12" y="182" width="104" height="28" rx="6"/>
         <line x1="116" y1="196" x2="175" y2="200" stroke="#475569" stroke-width="1.2"/>
         <text x="64" y="200" text-anchor="middle">Mage / Buk (B) / Njurar</text>
       </g>
-
       <g class="part-btn" data-part="rygg" onclick="selectPart('rygg')">
         <rect x="256" y="150" width="92" height="28" rx="6"/>
         <line x1="256" y1="164" x2="215" y2="175" stroke="#475569" stroke-width="1.2"/>
         <text x="302" y="168" text-anchor="middle">Rygg / Bål</text>
       </g>
-
       <g class="part-btn" data-part="arm_hand" onclick="selectPart('arm_hand')">
         <rect x="256" y="218" width="92" height="28" rx="6"/>
         <line x1="256" y1="232" x2="270" y2="245" stroke="#475569" stroke-width="1.2"/>
         <text x="302" y="236" text-anchor="middle">Arm / Handled (W) / Hand</text>
       </g>
-
       <g class="part-btn" data-part="hoft_underliv" onclick="selectPart('hoft_underliv')">
         <rect x="12" y="255" width="106" height="28" rx="6"/>
         <line x1="118" y1="269" x2="165" y2="275" stroke="#475569" stroke-width="1.2"/>
         <text x="65" y="273" text-anchor="middle">Höft / Underliv / PR</text>
       </g>
-
       <g class="part-btn" data-part="lar" onclick="selectPart('lar')">
         <rect x="12" y="330" width="96" height="26" rx="6"/>
         <line x1="108" y1="343" x2="152" y2="343" stroke="#475569" stroke-width="1.2"/>
         <text x="60" y="347" text-anchor="middle">Lår</text>
       </g>
-
       <g class="part-btn" data-part="kna" onclick="selectPart('kna')">
         <rect x="256" y="395" width="92" height="26" rx="6"/>
         <line x1="256" y1="408" x2="206" y2="412" stroke="#475569" stroke-width="1.2"/>
         <text x="302" y="412" text-anchor="middle">Knä (K)</text>
       </g>
-
       <g class="part-btn" data-part="underben" onclick="selectPart('underben')">
         <rect x="12" y="445" width="96" height="26" rx="6"/>
         <line x1="108" y1="458" x2="150" y2="462" stroke="#475569" stroke-width="1.2"/>
         <text x="60" y="462" text-anchor="middle">Underben / Vad</text>
       </g>
-
       <g class="part-btn" data-part="fot" onclick="selectPart('fot')">
         <rect x="256" y="495" width="92" height="26" rx="6"/>
         <line x1="256" y1="508" x2="208" y2="512" stroke="#475569" stroke-width="1.2"/>
@@ -238,23 +222,24 @@
       <button class="pill" data-part="bedomning" onclick="selectPart('bedomning')">Bedömning (BED)</button>
       <button class="pill" data-part="remiss" onclick="selectPart('remiss')">Remiss (R)</button>
       <button class="pill" data-part="admin" onclick="selectPart('admin')">Administrativa/övriga</button>
+      <button class="pill" data-part="provsvar" onclick="selectPart('provsvar')">Provsvar (ps)</button>
+      <button class="pill" data-part="psyk" onclick="selectPart('psyk')">Psykiatri (p)</button>
+      <button class="pill" data-part="sjukskrivning" onclick="selectPart('sjukskrivning')">Sjukskrivning (ss)</button>
     </div>
   </div>
 
-  <div class="phrases-panel" id="phrasesPanel">
-    <!-- Fylls dynamiskt -->
-  </div>
+  <div class="phrases-panel" id="phrasesPanel"></div>
 </div>
 
 <script>
 const DATA = {
-  // ========== KROPPSDELAR ==========
+  // ========== KROPPSDELAR (befintliga + kompletterade) ==========
   oron: {
     title: "Öron",
-    startTip: "Börja med <strong>ör2</strong> eller <strong>ör6</strong> vid normalstatus (retningsfria/ua), eller <strong>ör</strong> vid vax/behandlingsplan.",
+    startTip: "Börja med <strong>ör2</strong> eller <strong>ör6</strong> vid normalstatus, eller <strong>ör</strong> vid vax/behandlingsplan.",
     phrases: [
       { code: "ör2", rec: true, text: "Bilateralt retningsfria hörselgångar och trumhinnor." },
-      { code: "ör6", rec: true, text: "Bilat hg ua. Bleka normalställda trh. Luftade mellanöron" },
+      { code: "ör6", rec: true, text: "Bilat hg ua. Bleka normalställda trh. Luftade mellanöron." },
       { code: "ör", rec: true, text: "Öron Vä en del vax dock ej helt tilltäppande. Höger hg fritt, trh insp ua. HA höger. Bedömning Således en del vax vä hörselgång men ej tilltäppande. Skall ändå sprejas med vaxupplösande sprej x2 dagl i 1 v och sedan spolning hemma. Pga snar katarakt-op avvaktar vi med vaxbehandlingen tills o" },
       { code: "ör1", text: "Har en mild extern otit grad 1. Ingen sekretion. Ingen rodnad. Inga infektionstecken. Normalställd trumhinna. Transparent, intakt." },
       { code: "ör3", text: "STrumhinnan har ett normalt utseende men är vanligtvis ogenomskinlig (kan vara matt, gulaktig [bärnstensgul] eller lätt gråaktig) och ibland kärlinjicerad (radierande kärlteckningar) och som regel är den indragen (retraherad) och centralt belägen.En vätskespegel (vätska i mellanörat) kan vara synlig" },
@@ -275,7 +260,9 @@ const DATA = {
       { code: "B6", rec: true, text: "Palperas mjuk och oöm. Tarmljud finns." },
       { code: "B7", text: "Återkommande märta i övre delen av magen, som en tyngdkänsla, igår mer kontinuerlig men minskad smärta än tidigare. NRS 5-6. Afebril. Inga kända sjukdomar i botten. Inget trauma mot magen. Inget illamående el kräkn. Ej påverkat allmäntillstånd. Kan sköta magen samt miktera utan problem" },
       { code: "B8", text: "Ej dunkömhet över njurloger" },
-      { code: "UVI", text: "lätt palpömhet suprapubisk, ej dunkömhet över njurloger" }
+      { code: "UVI", text: "lätt palpömhet suprapubisk, ej dunkömhet över njurloger" },
+      { code: "njur", text: "Ej dunkömhet över höger arcus eller njurloger." },
+      { code: "njur1", text: "ej dunkömhet över njurloger" }
     ]
   },
   kna: {
@@ -283,7 +270,7 @@ const DATA = {
     startTip: "Börja med <strong>K1</strong> eller <strong>K6</strong> (vä knä) eller <strong>K4</strong> / <strong>K7</strong> (hö knä).",
     phrases: [
       { code: "K1", rec: true, text: "Knästatus: Vä Överrörlig ROM ua. Ingen hydrops. Stabil i sidled. Impingement test ua. Knäpper över psoas. Öm troch major." },
-      { code: "K2", text: "HÖ: Mkt stor palpömhet över medial ledspringa. Kan flekterta fullt men smärta i ändläget medialt. Mc Murray neg, dock svårt att bedöma Lachman, stabil i sidled." },
+      { code: "K2", text: "HÖ: Mkt stor palpömhet över medial ledspringa. Kan flektera fullt men smärta i ändläget medialt. Mc Murray neg, dock svårt att bedöma Lachman, stabil i sidled." },
       { code: "K3", text: "Lokalstatus hö knä: Kraftig valgusställning, lätt svullnad, ömhet medialt, flexion 110-120°, full extension, nedsatt quadricepsstyrka, krepitationer vid rörelse." },
       { code: "K4", rec: true, text: "Hö knä: Ingen svullnad, rodnad eller felställning. Ingen ömhet över ledspringor, patella eller tibiafästet. Ingen värmeökning. Fullt sträck- och böjförmåga, men smärta i knävecket vid utåtrotation av underbenet i extension. Lachmans test: Negativt. Främre/bakre draglåda: Ingen patologisk laxitet." },
       { code: "K5", text: "McMurray: Smärta i knävecket vid utåtrotation av underbenet i extension, men ingen tydlig låsning." },
@@ -304,7 +291,7 @@ const DATA = {
   },
   brost: {
     title: "Bröstkorg, Hjärta (C) & Lungor (L)",
-    startTip: "Börja med <strong>C2</strong> (hjärta) och <strong>L13</strong> eller <strong>L21</strong> (lungor) för normalstatus.",
+    startTip: "Börja med <strong>C2</strong> (hjärta) och <strong>L14</strong> eller <strong>L21</strong> (lungor) för normalstatus.",
     phrases: [
       { code: "C1", text: "regelbunden rytm, inga blåsljud" },
       { code: "C2", rec: true, text: "Auskulteras med regelbunden, normofrekvent rytm. Rena toner, utan bi- eller blåsljud." },
@@ -313,6 +300,7 @@ const DATA = {
       { code: "L1", text: "normal andningsljud, inget biljud" },
       { code: "L12", text: "Auskulteras med vesikulära andningsljud bilateralt. Inga rassel eller ronki. Ingen dämpning, ej stridor eller förlängt exspirium." },
       { code: "L13", rec: true, text: "Sidlika rena andningsljud." },
+      { code: "L14", rec: true, text: "rena andningsljud bilat" },
       { code: "L19", text: "Överallt rena andningsljud ingen samtalsdyspné." },
       { code: "L21", rec: true, text: "rena andningsljud bilat" },
       { code: "L22", text: "Överallt rena andningsljud. Ej samtalsdyspné." },
@@ -329,7 +317,9 @@ const DATA = {
       { code: "H11", text: "**Naevi** – har några välavgränsade, ljusbruna hudförändringar på hjässan med jämn pigmentering, storlek cirka 4-8 mm" },
       { code: "H17", text: "**Hyperkeratos** – har några hudförändringar med hyperkeratos i olika storlekar med jämnt pigmentering på hö tinning." },
       { code: "H2", text: "**Akne** – mm stora papler på hakan och kinderna, varav vissa är inflammerade och omgivna av rodnad" },
-      { code: "H3", text: "**Akne** – Flera cirka 5 mm stora papler på panna, bröstkorg och rygg. Vissa förändringar är inflammerade med omgivande rodnad." }
+      { code: "H3", text: "**Akne** – Flera cirka 5 mm stora papler på panna, bröstkorg och rygg. Vissa förändringar är inflammerade med omgivande rodnad." },
+      { code: "sd", text: "ansikte: har tre välavgränsade ljusbruna hudförändringar med jämn pigmentering, var och en cirka 5 mm i diameter. En av dem finns ovanför höger kind, en annan vid vänster käklinje och den tredje på vänster sida av näsroten." },
+      { code: "sd1", text: "bedöms som seborroisk dermatit, allmänna råd om solskydd och egen kontroll" }
     ]
   },
   ogon: {
@@ -337,9 +327,9 @@ const DATA = {
     startTip: "Börja med <strong>ög</strong> för normal ögonstatus eller <strong>LKM11</strong> (Kloramfenikol) vid ögoninfektion.",
     phrases: [
       { code: "ög", rec: true, text: "Oretade, ej ikteriska." },
+      { code: "ög1", text: "Din ögonbotten undersökning visar EJ avvikande fynd(retinopati), du ska göra ny ögonbotten undersökning om 2 år." },
       { code: "LKM11", text: "**Kloramfenikol** – bedöms som misstänkt bakteriell konjunktivit, rec Kloramfenikol ögondroppar enl. ordination i TC. åvb, hygien råd." },
-      { code: "konjbarn", text: "dagisbarn, pappan är med, har sedan en vecka haft besvär med varig vä öga med tårflöde, har mer kladdigt sekret på morgonen när vaknar. Föräldrar har försökt torka bort varet utan vidare effekt. Mår bra för övrigt.lätt svullet nedre ögonlock, har discharge vid inre ögonvinkeln," },
-      { code: "ögl", text: "Din ögonbotten undersökning visar EJ avvikande fynd(retinopati), du ska göra ny ögonbotten undersökning om 2 år." }
+      { code: "konjbarn", text: "dagisbarn, pappan är med, har sedan en vecka haft besvär med varig vä öga med tårflöde, har mer kladdigt sekret på morgonen när vaknar. Föräldrar har försökt torka bort varet utan vidare effekt. Mår bra för övrigt.lätt svullet nedre ögonlock, har discharge vid inre ögonvinkeln," }
     ]
   },
   nasa_mun: {
@@ -380,7 +370,7 @@ const DATA = {
       { code: "W2", rec: true, text: "Tinells tecken neg. Phalens test u a." },
       { code: "H19", text: "**Svampinfektion?** – Cirka 5cm stor rodnad hö överarm. Tydlig kantfjällning. Skarp avgränsning. Inget öppet sår. Bedömning Svampinfektion? Skrapar bort hudflagor för DNA-analys, kontakt med pat efter svar." },
       { code: "nageltrång", text: "då fingertoppen svullnar och blir spänt, ömmar, blir rodnat och bultar. Nu åter sådan fingersvullnad. Kommit lite var ibland, Afebril, minskad svullnad idag, men fortsatt ömt." },
-      { code: "op", text: "I LA och sterila förhållanden fingerblock tages bort en liten glasbit på 4x4 mm. Tryckförband och högläge idag. Informeras om infektionsrisk. Får återkomma vid behov." }
+      { code: "op", text: "I LA och sterila förhållanden fingerblock tages bort en liten glasbit på 4 x 4 mm. Tryckförband och högläge idag. Informeras om infektionsrisk. Får återkomma vid behov." }
     ]
   },
   hoft_underliv: {
@@ -388,10 +378,23 @@ const DATA = {
     startTip: "Börja med <strong>pross</strong> / <strong>pros2</strong> för normal prostata, <strong>reko</strong> / <strong>ändtarm1</strong> för normal rektalpalpation, eller <strong>H26</strong> för yttre genitalia.",
     phrases: [
       { code: "pross", rec: true, text: "PR: Kan palpera nedre delen av prostatan som palperas drygt normalstor, oöm. utan säkra hårda partier." },
+      { code: "pros", text: "PR: Kan palpera nedre delen av prostatan som palperas klart förstorad dock inga säkra hårda partier." },
+      { code: "pros1", text: "kraftigt förstorad prostata, mjuk och elastisk konsistens." },
       { code: "pros2", text: "Drygt normalstor, benign prostata. Oöm." },
+      { code: "pros3", text: "kraftigt förstorad prostata med ganska hård konsistens." },
+      { code: "pros4", text: "nedre delen av prostata palperas, lätt förstorad mjuk prostata utan hårda partier." },
+      { code: "pros11", text: "Ändtarmsöppningen inspekteras oretad och utan sår eller annan patologi. Normal sfinktertonus. Rektalslemhinnan palperas slät och utan resistenser. Prostata: kan palpera nedre delen av prostatan som palperas klart förstorad , har normal konsistens, inga palpabla knölar." },
       { code: "reko", rec: true, text: "Ändtarmsöppningen inspekteras oretad och utan sår eller annan patologi. Normal sfinktertonus. Rektalslemhinnan palperas slät och utan resistenser. Prostata är normal till storlek och konsistens, inga palpabla knölar. Bevarad mittlinje. Normalfärgad avföring på handsken, inget blod." },
+      { code: "reko1", text: "Ändtarmsöppningen inspekteras , ingen synlig fissur. Normal sfinktertonus. Rektalslemhinnan palperas och vid kl 7 känns en mjuk svullnad ca 1 cm i diameter, inget blod på handsken" },
+      { code: "rek1", text: "Ändtarmsöppningen inspekteras , det ses några sprickor. Normal sfinktertonus. Rektalslemhinnan palperas och vid kl 8 käns en mjuk svullnad ca 2 cm i diameter. Prostata är normal till storlek och konsistens, . Bevarad mittlinje. Normalfärgad avföring på handsken, inget blod." },
+      { code: "rek2", text: "Runt ändtarmsöppningen inspekteras oöm svullnad. Sfinktertonus är normal. Rektalslemhinnan palperas och vid kl. 12 känns en mjuk svullnad, cirka 2 cm i diameter." },
+      { code: "ändtarm", text: "ingen fissur inspekteras vid ändtarmsöppningen, vid rektalpalpation palperas en svullnad ca 2 cm stor vid kl.4, ej blod på handske" },
       { code: "ändtarm1", text: "ändtarm: ingen fissur inspekteras vid ändtarmsöppningen, normal rektalpalpation, ej blod på handske, ej hemorrojder." },
+      { code: "ändtarm2", text: "ingen fissur inspekteras vid ändtarmsöppningen, ej hemorrojder vid rektalpalpation, ej blod på handske" },
       { code: "H26", rec: true, text: "**Balanit** – har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." },
+      { code: "pen1", text: "har rodnad och lätt svullnad vid urinrörsmynningen" },
+      { code: "pen2", text: "Penis med två meatus varav sannolikt det undre som ligger lite hypospadt används för miktion. Förhuden opererad i barndomen på grund av trängsel. Skrotum med höger testikel 25 ml och normal konsistens." },
+      { code: "pen3", text: "Bitestikel, funikel, sädesledare utan anmärkning på denna sida. På vänster sida 20 ml testikel och normal konsistens. Ovan den vänstra testikeln ett grad 2-3 varikocele. Bitestikel, funikel, sädesledare på vänster sida utan anmärkning." },
       { code: "pen4", text: "YG: penis inspekteras ua. Bägge testiklar palperas släta utan smärta. Vänster bitestikel ua. På höger sida tydlig uppdrivning över epididymis, lätt ömmande." },
       { code: "sår", text: "Har fått ett sår på vänster höft efter skav mot sänggrinden. Såret är ytligt hudavskrap. Har även fått en blåsa på klinkan." }
     ]
@@ -436,7 +439,10 @@ const DATA = {
       { code: "N1", text: "Otoneurologi: pupiller likstora, reagerar lika på ljus och konvergens. Finger-näs, diadochokinesis och finfinger motorik u.a. Grassé, Rhomberg liksom skärpt Rhomberg u.a. Blindgång på linje u.a." },
       { code: "N2", rec: true, text: "Likstora pupiller som reagerar utan anmärkning för ljus, ögonmotorik och synfält bilateralt utan anmärkning. Orienterad x 3. Gång och balans är normala, Babinski föreligger ej. Patienten uppvisar normal styrka i alla fyra extremiteter.Reflexer ua, ej nackstelhet." },
       { code: "N5", text: "Pupiller lika stora, direkt och indirekt reaktion vid ljus utan anmärkning. Ingen nystagmus. Ingen nackstyvhet. Babinski föreligger ej. Finger-näs utan anmärkning. Gångtest utan anmärkning. Normal kraft i övre och nedre extremiteter med reflexer som är liksidiga. Romberg utan anmärkning." },
-      { code: "N7", text: "Normal pupillreaktion för direkt och indirekt ljus. Ingen nystagmus. Inget dubbelseende. Synfält u a. Sensibilitet och motorik i ansiktet u a. Normal kraft i övre och nedre extremiteter med reflexer som är liksidiga och lättutlösta. Babinski föreligger ej. Sensibilitet för beröring, temperatur, stic" },
+      { code: "N7", text: "Neurologiskt status Orienterande sådan. Lätt osäker gång, dock klarar pat av tandemgång och Rombergs. Grassets ua. Finger-näs, häl-knä bilat u a. Normala ögonrörelser, dock ändlägesnystagmus vid riktning åt vä. Synfält testas ua. Inga tecken till facialispares, ej nackstyv." },
+      { code: "N8", text: "Pupiller reagerar u.a. för direkt och indirekt ljus. Ej nackstyv. Grasset negativ. Finger-näs u.a. Sensibilitet ansikte, övre och nedre extremiteter är u.a. Normal grov kraft övre och nedre extremiteter. Häl-knä, diadokokinesi är u.a. Rombergs negativ." },
+      { code: "N9", text: "Klar, redig och orienterad. Normalt kranialnervstatus.Muskulaturen i höger ben och arm generellt tunnare än vänster.Inga fascikulationer eller fokala atrofier. Lätt nedsatt grov kraft för abduktion höger, armbågsflexion höger samt handgreppet höger. Genrellt livliga senreflexe" },
+      { code: "N10", text: "och perifera reflexer utan anmärkning i övre och nedre extremiteter." },
       { code: "PS2", text: "**HAD** – HAD för ångest: /21 p HAD för depression: /21 p" },
       { code: "PS3", text: "**Escitalopram** – Sätts nu in på Escitalopram med dosen 10mg dagligen, informeras noggrant. Bokas åb tid till kollega för utvärdering inom 4-5v. Därefter ställningstagande till fortsatt KBT" },
       { code: "PS4", text: "**Fluoxetin** – förklaras för pat olika behandlings allternativ, pat vill börja med medicinbehandling, Rec för Fluoxetin 20mg 1x1, förklaras även biverkningar och effekten av medicin, åb om 6v för uppföljning och ny bedömning" }
@@ -470,8 +476,21 @@ const DATA = {
       { code: "H22", text: "**Borrelia/erythema migrans** – har ett ringformad rött hudutslag på höger vad med klar central" },
       { code: "H23", text: "**Borrelia/erythema migrans** – på baksidan av vä lår har ett ringform rodnad hudutslag ca 5 cm * 12 cm med central avblekning, ej värmeökning." },
       { code: "H24", text: "**Borrelia** – Bedöms som Borrelia infektion med singelerytem utan feber, recept för Kåvepenin enligt ordination i TC." },
-      { code: "H25", text: "**Borrelia** – Hej! Ditt provsvar är normalt, det visar bara antikroppar som är kvar efter en tidigare genomgången infektion vilket betyder att du inte har borrelia infektion längre. En kopia av svaret bifogas för din kännedom. Med vänlig hälsning YN Läkare" },
-      { code: "H26", text: "**Balanit** – har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." }
+      { code: "H25", text: "**Borrelia** – Hej! Ditt provsvar är normalt, det visar bara antikroppar som är kvar efter en tidigare genomgången infektion vilket betyder att du inte har borrelia infektion längre. En kopia av svaret bifogas för din kännedom. Med vänlig hälsning Yousef Nejad Läkare" },
+      { code: "H26", text: "**Balanit** – har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." },
+      { code: "sk", text: "seborroisk keratos" },
+      { code: "sk1", text: "seborroiska keratoser" },
+      { code: "skabb", text: "Inga tydliga skabbgångar inspekteras." },
+      { code: "akne", text: "mm stora papler på hakan och kinderna, varav vissa är inflammerade och omgivna av rodnad" },
+      { code: "akne1", text: "Flera cirka 5 mm stora papler på panna, bröstkorg och rygg. Vissa förändringar är inflammerade med omgivande rodnad." },
+      { code: "acne", text: "har röda utslag med förstoppade porer på panna samt över axlar" },
+      { code: "basa", text: "En röd hudförändring med en liten sårskorpa i mitten, cirka 1 cm i diameter." },
+      { code: "bältros", text: "har några pustler på rodnad bas ca 4-8 mm stora på bålen (mest vid skulderblad) samt på vä skinka och lårben" },
+      { code: "bältros1", text: "har ett cirka 2 cm stort erytematöst hudutslag med några små, millimeterstora blåsor inom det affekterade området." },
+      { code: "böld", text: "har en röd svullnad ca 2x2 cm i diameter med värmeökning och lätt palpömhet vid mellersta delen av ryggraden" },
+      { code: "fibrom", text: "Tre välavgränsade, ljusbruna hudförändringar med jämn pigmentering. En på magen, en i vänster armhåla och en under BH-bandet på höger sida. Storlek cirka 3-5 mm, upphöjda cirka 4-5 mm." },
+      { code: "dermatoskop", text: "I dermatoskop inspekteras flertalet benigna naevus på ryggtavlan, buken, några mindre på armar och ben. Kontrollerat hela huden förutom hårbotten och kalsongregionen. Pat har dock inte noterat något där och kontrollerar själv noga." },
+      { code: "balanit", text: "har rodnad och lätt svullnad vid urinrörsmynningen, misstänkt trång förhud men det kan föras bakom ollonet." }
     ]
   },
   medicin: {
@@ -496,14 +515,33 @@ const DATA = {
       { code: "LKM16", text: "**Koksaltlösning** – Råd om koksaltlösning nässpray mot täppt i näsan." },
       { code: "LKM17", text: "**Mol** – 15 ml 3-4 gånger per dygn mot slemhosta" },
       { code: "LKM18", text: "**Behandling** – kan fortsätta med behandlingen tills kurensslut" },
-      { code: "LKM19", text: "**Biverkningar** – ej haft biverkningar av behandlingen." }
+      { code: "LKM19", text: "**Biverkningar** – ej haft biverkningar av behandlingen." },
+      { code: "citodon", text: "1-2 tabletter vid behov vid svår smärta.. Max 4 st per dygn OBS! Ej ta Alvedon samtidigt. Citodon innehåller maxdos Alvedon. beroenderisk." },
+      { code: "coc", text: "5-10 ml 3-4 gånger dagligen mot torrhosta" },
+      { code: "d-vit", text: "Ditt röntgensvar visar ingen skelettskada, ditt provsvar visar låg d-vitamin värde. Jag skickar recept till apoteket för medicin som heter Detremin droppar(8 uttag), du kan ta 3 droppar dagligen i samband med kost som innehåller kalcium(mjölkprodukter), behandlingstiden är 6 månader, därefter hö" },
+      { code: "lev", text: "levaxinbehandlad hypotyreos" },
+      { code: "levaxin", text: "Svar på din sköldkörtel prov har kommit. Allting var normalt. Du kan fortsätta med nuvarande Levaxin ordination." },
+      { code: "lkmgg", text: "se läkemedelsmodulen i Take Care Lkm-listan är uppdaterad med hänsyn till indikation, dos, ålder samt njurfunktion och innehåller inga ogynnsamma interaktioner. Lkm-listan är genomgången med patienten." },
+      { code: "mol", text: "15 ml 3-4 gånger per dygn mot slemhosta" },
+      { code: "ord1", text: "1 tablett 3-4 gånger dagligen till maten" },
+      { code: "oz", text: "Ozempic 1mg, ska spruta 0,5 mg varje vecka s.c. Diabetes ssk blev informerad.(Ozempic 0,5 mg restnoterad)" },
+      { code: "rec", text: "receptfritt" },
+      { code: "rec1", text: "receptförnyelse" },
+      { code: "rec2", text: "recept förnyas." },
+      { code: "rf", text: "receptförnyelse" },
+      { code: "RECEJ", text: "Medicinskt motiverat avsteg från riktlinje om att förskrivning av narkotikaklassade läkemedel inte ska utföras genom vård på distans." },
+      { code: "t", text: "Tablett" },
+      { code: "obs", text: ". OBS bör tas med försiktighet, beroendeframkallande." },
+      { code: "odling", text: "sår odling visade växt av staphylococcus Aerius som är känslig mot isoxazolyl penicillins (Heracillin), pat fick redan Heracillin." },
+      { code: "res", text: "resistensbestämning" },
+      { code: "staf", text: "staphylococcus aureus" }
     ]
   },
   brev: {
     title: "Brev till patient (BRV1–BRV14)",
     startTip: "Börja med <strong>BRV7</strong> för provtagningsinstruktion, eller sök på innehåll.",
     phrases: [
-      { code: "BRV1", text: "Hej! Ditt provsvar är normalt, det visar bara antikroppar som är kvar efter en tidigare genomgången infektion vilket betyder att du inte har borrelia infektion längre. En kopia av svaret bifogas för din kännedom. Med vänlig hälsning Y N Läkare" },
+      { code: "BRV1", text: "Hej! Ditt provsvar är normalt, det visar bara antikroppar som är kvar efter en tidigare genomgången infektion vilket betyder att du inte har borrelia infektion längre. En kopia av svaret bifogas för din kännedom. Med vänlig hälsning Yousef Nejad Läkare" },
       { code: "BRV2", text: "Det INTE visar Covid-19 infektion." },
       { code: "BRV3", text: "Svar på ditt prover har kommit och INTE visar Covid-19 infektion." },
       { code: "BRV4", text: "Ditt röntgensvar visar ingen skelettskada, ditt provsvar visar låg d-vitamin värde. Jag skickar recept till apoteket för medicin som heter Detremin droppar(8 uttag), du kan ta 3 droppar dagligen i samband med kost som innehåller kalcium(mjölkprodukter), behandlingstiden är 6 månader, därefter hö" },
@@ -516,7 +554,20 @@ const DATA = {
       { code: "BRV11", text: "Om du känner dig akut dålig måste du åka till en psykiatrisk akutmottagning. Jag kan tipsa om att ringa mobila akutteamet på telefonnummer 08-123 484 00, de har öppet mellan 08.00 och 22.00 varje dag och kan göra hembesök." },
       { code: "BRV12", text: "Uppmanar patienten att söka akuten vid tecken på blödning av något slag." },
       { code: "BRV13", text: "Blodsocker är lite för högt, man bör ta en kompletterande prover för att utesluta diabetes. Prover är beställda. Vänligen ringa kundtjänst Unilabs 0771-407040 för att beställa tid. Du kommer till labb utan frukost, efter fastande prov, tar du 75 g socker, nytt blodprov om 2 timma efter sockerlast" },
-      { code: "BRV14", text: "Prov ska tas innan kl 10." }
+      { code: "BRV14", text: "Prov ska tas innan kl 10." },
+      { code: "brevbor", text: "Hej! Ditt provsvar är normalt, det visar bara antikroppar som är kvar efter en tidigare genomgången infektion vilket betyder att du inte har borrelia infektion längre. En kopia av svaret bifogas för din kännedom. Med vänlig hälsning Yousef Nejad Läkare" },
+      { code: "brevcovid", text: "Det INTE visar Covid-19 infektion." },
+      { code: "covid", text: "Svar på ditt prover har kommit och INTE visar Covid-19 infektion." },
+      { code: "bltr", text: "- Vänligen gå till laboratoriet och ta fastande blodprover 3-4 dagar före besöket. (laboratoriet har lunchstängt 12-13) Ha även morgonurin med dig!" },
+      { code: "bltr1", text: "- Vänligen gå till laboratoriet och ta fastande blodprover 3-4 dagar före besöket. (laboratoriet har lunchstängt 12-13) Ha även morgonurin med dig! Ta EJ Levaxin inför provtagning!" },
+      { code: "bltrr", text: "- Vänligen gå till laboratoriet och ta fastande prover en vecka före besöket. (laboratoriet har lunchstängt 12-13). Ha även morgonurin med dig!" },
+      { code: "hypo", text: "- Vänligen gå till laboratoriet och ta prover en vecka före besöket. (laboratoriet har lunchstängt 12-13). Obs. Ta EJ Levaxin innan provtagning!" },
+      { code: "järnp", text: "Prov ska tas innan kl 10." },
+      { code: "glukos", text: "Blodsocker är lite för högt, man bör ta en kompletterande prover för att utesluta diabetes. Prover är beställda. Vänligen ringa kundtjänst Unilabs 0771-407040 för att beställa tid. Du kommer till labb utan frukost, efter fastande prov, tar du 75 g socker, nytt blodprov om 2 timma efter sockerlast" },
+      { code: "th1", text: "Svar på din sköldkörtelprov har kommit som är normalt. Du kan fortsätta med samma Levaxin ordination som tidigare, recept för Levaxin förnyas med 3 uttag." },
+      { code: "åt", text: "För uppföljning av Levaxin behandling - Vänligen gå till laboratoriet och ta icke fastande blodprover en vecka före besöket. (laboratoriet har lunchstängt 12-13) Ta EJ levaxin inför provtagning!" },
+      { code: "ps", text: "Bästa Ditt provsvar är normalt, bifogas för din kännedom. Med vänlig hälsning Yousef Nejad Läkare Som vårdgivare har vi sammanhållen journalföring, vilket innebär att vi har möjlighet att få tillgång till journal Du har hos andra vårdgivare för att ge en god och s" },
+      { code: "ps2", text: "Hi, Your test result shows normal value for kidney function as well as normal value for iron, iron depot, vitamin B12 and SR. Your blood count is also normal. A copy of the result is attached for your information. Sincerely <<Namn_Signeringsansvarig>> GP" }
     ]
   },
   bedomning: {
@@ -534,7 +585,18 @@ const DATA = {
       { code: "BED9", text: "Diskuterar med dr Westerberg. Bedöms som migrän kombinerat med spänningshuvudvärk. Förskriver Naproxen att tas i större dos vid begynnande känning på migrän samt förskriver Sumatriptan att ta om detta ej har effekt. Rekommenderar kontakt med sjukgymnast för den övriga huvudvärken som bedöms vara spä" },
       { code: "BED10", text: "Bedöms som Borrelia infektion med singelerytem utan feber, recept för Kåvepenin enligt ordination i TC." },
       { code: "BED11", text: "bedöms som misstänkt bakteriell konjunktivit, rec Kloramfenikol ögondroppar enl. ordination i TC. åvb, hygien råd." },
-      { code: "BED12", text: "I stort oförändrat mående." }
+      { code: "BED12", text: "I stort oförändrat mående." },
+      { code: "bed", text: "Lugnande besked, aktiv expektans och åter vb/förvärring." },
+      { code: "bed2", text: "Pts husläkare har pt under uppsikt. Man kan på sikt överväga Quetiapin i lågdos? Recept förnyas, pt har tid förr uppföljning om 1mån. Gen info, REK vb/förvärring" },
+      { code: "bedbor", text: "Bedöms som Borrelia infektion med singelerytem utan feber, recept för Kåvepenin enligt ordination i TC." },
+      { code: "bedh", text: "Aktuellt frisk, sedan sommaren en vit ring runt ett fibrom. Bedömning Halonevus på vä skuldra Information." },
+      { code: "bedh1", text: "Cirka 5cm stor rodnad hö överarm. Tydlig kantfjällning. Skarp avgränsning. Inget öppet sår. Bedömning Svampinfektion? Skrapar bort hudflagor för DNA-analys, kontakt med pat efter svar." },
+      { code: "bedhv", text: "Diskuterar med dr Westerberg. Bedöms som migrän kombinerat med spänningshuvudvärk. Förskriver Naproxen att tas i större dos vid begynnande känning på migrän samt förskriver Sumatriptan att ta om detta ej har effekt. Rekommenderar kontakt med sjukgymnast för den övriga huvudvärken som bedöms vara spä" },
+      { code: "bedklåda", text: "Oklar klåda med urtikaria som kommer plötsligt, flera gånger om dagen. Debuterade för två månader sedan. Ingen tydligt utlösande orsak. Frisk i övrigt." },
+      { code: "bedp1", text: "Sätts nu in på Escitalopram med dosen 10mg dagligen, informeras noggrant. Bokas åb tid till kollega för utvärdering inom 4-5v. Därefter ställningstagande till fortsatt KBT" },
+      { code: "bedp2", text: "förklaras för pat olika behandlings allternativ, pat vill börja med medicinbehandling, Rec för Fluoxetin 20mg 1x1, förklaras även biverkningar och effekten av medicin, åb om 6v för uppföljning och ny bedömning" },
+      { code: "pbed", text: "Bedöms att vara en lämplig kandidat för KBT." },
+      { code: "pbed1", text: "Bedöms lämplig för KBT, har provat det med bra resultat för ätstörning. Pat är intresserad av antidepressiv medicinering, aldrig provat." }
     ]
   },
   remiss: {
@@ -545,16 +607,28 @@ const DATA = {
       { code: "R2", text: "Sannolikt aterom, sitter subkutant. Fritt rörlig. Väsentligen oförändrad sedan 1 år. Patienten eventuellt intresserad av att få denna borttagen. Remiss ultraljud för bedömning och återkopplar efter detta till patient." },
       { code: "R3", rec: true, text: "Vid misstanke om multipel revbensskada eller hos allmänpåverkade patienter görs en lungröntgen med frågeställning frakturer eller pneumo-/hemotorax." },
       { code: "R4", text: "Kopia av sjukskrivning" },
-      { code: "R5", text: "ärende 1177/teleQ, årskontroll, prov innan(bokas istället för ssk)" }
+      { code: "R5", text: "ärende 1177/teleQ, årskontroll, prov innan(bokas istället för ssk)" },
+      { code: "enlrem", text: "(För uppföljning enligt remiss från )" },
+      { code: "r1", text: "Bästa kollega, TFR! Pat ska följas upp enl. Er rekommendation. Mvh Yousef Nejad Specialist i allmänmedicin" },
+      { code: "r2", text: "TFR! Remissen mottagits. Hälsningar Yousef Nejad Specialist i allmänmedicin" },
+      { code: "r3", text: "Bästa Kollega, TFR! Vi följer upp detta. Hälsningar Yousef Nejad Specialist i allmänmedicin" },
+      { code: "r4", text: "TFR! Pat kallas Hälsningar Yousef Nejad Specialist i allmänmedicin" },
+      { code: "vårdval", text: "Patienten åberopar Fritt Vårdval." },
+      { code: "vårdval1", text: "Patienten önskar remiss för utredning hos Er inom ramen för vårdval." },
+      { code: "sam", text: "patienten samtycker till åtkomst av journaluppgifter från remitterande." },
+      { code: "rehab", text: "Tack för er insats och ert stöd i ärendet!" }
     ]
   },
-  // ========== NY SEKTION: ADMINISTRATIVA/ÖVRIGA ==========
+  // ========== NYA SEKTIONER FRÅN PDF ==========
   admin: {
-    title: "Administrativa/övriga (behållna oförändrade)",
+    title: "Administrativa/övriga",
     startTip: "Sök på förkortning eller text. Dessa fraser är administrativa och hör inte till en specifik kroppsdel.",
     phrases: [
-  
+      { code: "<", text: "771349" },
       { code: "0", text: "°C" },
+      { code: "15", text: "Pat är uppsatt på 15 min tid" },
+      { code: "24", text: "Tacksam om du skicka meddelande till mig när 24h bltr är klar så jag kallar pat senare om behövs!" },
+      { code: "a", text: "6HRD/" },
       { code: "ab", text: "absolutvärde" },
       { code: "ant", text: "anteckning" },
       { code: "barn", text: "ej haft feber, äter och sover ua. Har normal miktion och avföring." },
@@ -569,13 +643,16 @@ const DATA = {
       { code: "enl", text: "enl. ordination i TC." },
       { code: "ev", text: "eventuella" },
       { code: "fel", text: "FELSLAG/DUBBELNOTAT vg bortse från denna anteckning" },
+      { code: "fk", text: "förskrivningskollen" },
       { code: "fom", text: "f.o.m" },
       { code: "för", text: "Vänligen kalla patienten i förtur." },
       { code: "förl", text: "normal vaginal förlossning utan komplikationer" },
-      { code: "gyn", text: "Hornstull gyn mott: 086688722 Elivia Clinic: 01077711 00 Gyn Stockholm: 0812075500 Octavia kliniken (akut mott teltid: 08-09): 073- 530 42 69 Considra Drottning g 101. 0812051400 Sergelkliniken 086442855 (hormoner) Femcare Gynekologi klimakterie besv, urinläckag, framfall,08-52516053" },
+      { code: "gyn", text: "Hornstull gyn mott: 086688722 Elivia Clinic: 01077711 00 Gyn Stockholm: 0812075500 Octavia kliniken ( akut mott teltid: 08-09): 073- 530 42 69 Considra Drottning g 101. 0812051400 Sergelkliniken 086442855 (hormoner) Femcare Gynekologi klimakterie besv, urinläckag, framfall,08-52516053" },
+      { code: "gä", text: "0812339150" },
+      { code: "har", text: "har sprungit för att hinna till besöket" },
       { code: "htn", text: "hypertoni" },
       { code: "htn1", text: "högt blodtryck" },
-      { code: "häl", text: "Hälsningar N" },
+      { code: "häl", text: "Hälsningar Naser" },
       { code: "hör", text: "Hör av sig däremellan vid behov." },
       { code: "i", text: "inga kända sjukdomar" },
       { code: "jnla", text: "journal anteckning" },
@@ -585,8 +662,184 @@ const DATA = {
       { code: "konjbarn", text: "dagisbarn, pappan är med, har sedan en vecka haft besvär med varig vä öga med tårflöde, har mer kladdigt sekret på morgonen när vaknar. Föräldrar har försökt torka bort varet utan vidare effekt. Mår bra för övrigt.lätt svullet nedre ögonlock, har discharge vid inre ögonvinkeln," },
       { code: "kvar", text: "kvarstående besvär" },
       { code: "m", text: "µg" },
+      { code: "ma", text: "Hej Marie! Tacksam om pat kallas för samtalsterapi! Hälsningar Naser" },
       { code: "mik", text: "Inga besvär med miktion och elimination." },
-      { code: "mvh", text: "Med vänliga hälsningar Y Specialist i allmänmedicin" }
+      { code: "mvh", text: "Med vänliga hälsningar Yousef Nejad Specialist i allmänmedicin" },
+      { code: "NN", text: "Yousef Nejad Specialist i allmänmedicin" },
+      { code: "normal", text: "normal svar ska meddelas till pat via tfn/brev" },
+      { code: "npu", text: "Vaken, klar och orienterad till alla kvaliteter. Kognitivt utan anmärkning. Välvårdad. Normal psykomotorik. Bra formell och emotionell kontakt. Stämningläget neutralt. Affekter: utan anmärkning. Tankeinnehåll: Inget psykotiskt och annars utan anmärkning. Inga hallucinationer, inga vanföreställningar" },
+      { code: "o", text: "opåv" },
+      { code: "O", text: "Ordination klar! Hälsningar Yousef" },
+      { code: "o1", text: "Gott, opåv. resonerar adekvat. Inga benödem. Perifer saturation 98%." },
+      { code: "o2", text: "Gott, väs opåv i vila. I sitt habitualtillstånd." },
+      { code: "om", text: "om det förvärras/nya symptom uppstår." },
+      { code: "omv", text: "Individuella omvårdnadsåtgärder utifrån identifierade behov och riskbedömningar" },
+      { code: "oo", text: "opåv, cor-pulm fys ua" },
+      { code: "ord", text: "pat fick tid hos sin ordinarie läkare den för uppföljning." },
+      { code: "pga", text: "p.g.a" },
+      { code: "pr", text: "(provtagning innan)" },
+      { code: "pv", text: "prov vidimerat, normal svar meddelas till pat via brev" },
+      { code: "rtg", text: "Vi har nu fått svar på din röntgenundersökning. Din röntgen visade inget avvikande." },
+      { code: "s", text: "sjukskrivning" },
+      { code: "s1", text: "sjukskriven" },
+      { code: "sjg", text: "fysioterapeut" },
+      { code: "sksk", text: "Skelettskada" },
+      { code: "sminet", text: "sminet anmälan utfärdas. Meddelande till ssk för smittspårning." },
+      { code: "soc1", text: "I våras uppsagd från arbete som behandlingsassistent (pga arbetsbrist)." },
+      { code: "sperma", text: "Beställer ett spermaprov. Gör det till Anova. Brevsvar på den undersökningen. Eftersom han inte har några besvär ingen mer utredning i nuläget utan efter spermaprovet ställningstagande till ytterligare åtgärder." },
+      { code: "språk", text: "Viss språkförbistring." },
+      { code: "språk1", text: "Svårt att uppfatta vad pat säger pga dålig täckning vid tfnsamtal, pat uppjagad, samt viss språkförbistring." },
+      { code: "språk2", text: "Svårfångad anamnes, språkförbistring." },
+      { code: "stress", text: "Patienten uppger att känna sig stressad vid besök hos läkare." },
+      { code: "stu", text: "Du kommer att träffa två blivande läkare, besöket avslutas tillsammans med läkare på mottagningen. Besöket kan ta lite längre tid." },
+      { code: "söka", text: "Pt uppmanas söka akutvård vid behov under helgen." },
+      { code: "sökaakut", text: "Uppmanar hemtjänst att höra av sig om dom upptäcker något nytillkommet, eller söka akut om behov." },
+      { code: "söker", text: "Patienten söker för diverse psykiska åkommor." },
+      { code: "T", text: "Tacksam för us och bedömning" },
+      { code: "t1", text: "Tacksam för samtalsterapi" },
+      { code: "T1", text: "Tacksam för bedömning och behandling" },
+      { code: "T2", text: "Tacksam för us" },
+      { code: "ta", text: "Tacksam om pat kallas för hypertoni årskontroll. Hälsningar Naser" },
+      { code: "tab", text: "tablettbehandlad hypertoni" },
+      { code: "tac", text: "Hej! Tacksam om kallelse(med nedanstående datum) skickas till patient (Finns i TC). Datum: Tid: kl. Hälsningar Yousef" },
+      { code: "tack", text: "Tacksam för us och bedömning" },
+      { code: "tack1", text: "Tacksam för undersökning och bedömning" },
+      { code: "tack2", text: "Tacksam för bedömning och behandling" },
+      { code: "tfn", text: "084555500" },
+      { code: "ti", text: "För bakgrund var god se tidigare anteckning." },
+      { code: "tid", text: "(Din tid har ändrats, bortse från tidigare kallelse)" },
+      { code: "tof", text: "till och från" },
+      { code: "tom", text: "t.o.m" },
+      { code: "träningskort", text: "Ovanstående patient vårdades inneliggande på St Görans sjukhus den 11-12/2-2019 efter ett falltrauma. Ådrog sig en hjärnblödning och en skallfraktur. Har därför inte kunnat använda sitt träningskort på Åkeshovsträningscenter. Ber därför om förskjutning av träningskortet." },
+      { code: "u", text: "utan anmärkning" },
+      { code: "U", text: "Patienten har avbokat/uteblivit dagens läkarbesök." },
+      { code: "U1", text: "Du har inte kommit till det uppföljnings besök hos oss den 6/8-2019, besöket handlade om uppföljning av,vi fick remiss från för detta. I fall om du vill komma för uppföljning, då du kan boka en ny tid hos oss själv. Det finns remiss för provtagning och du kan ta prov några dagar innan besöket." },
+      { code: "U2", text: "Du har inte kommit till din läkarbesök idag 12/8, du fick tiden eftersom vi fick remiss från SöS för uppföljning. Du kan boka ny tid själv om du vill göra uppföljning." },
+      { code: "U3", text: "Du har inte kommit till din läkarbesök idag 13/8, du fick tiden eftersom vi fick remiss från Sophiahemmet angående benskörhet behandling. Du kan boka ny tid för läkarbesök om du fortfarande önskar bedömning angående alternativ behandling för din benskörhet." },
+      { code: "uo", text: "Urinodlingen som togs vid din senaste kontakt med Vasastans Vårdcentral var helt normal och visade ingen tecken på infektion." },
+      { code: "up", text: "upptrappningsschema" },
+      { code: "upp", text: "uppföljning" },
+      { code: "Upp", text: "uppföljning" },
+      { code: "UPP", text: "uppföljning" },
+      { code: "uppp", text: "Uppföljning" },
+      { code: "us", text: "undersökning" },
+      { code: "ut", text: "Pat har egentligen inga nytillkomna besvär men viss oro finns och önskemål om att få genomgå en ny koloskopi med hänsyn till hereditet och anamnes." },
+      { code: "v", text: "normal vaginal förlossning utan komplikationer" },
+      { code: "vg", text: "vänligen se föregående jnl ant." },
+      { code: "vg1", text: "vg se remissvar från kognitiva teamet bland skannade dokument i TC." },
+      { code: "vg2", text: "För mer detaljerad anamnes var god se tidigare journalanteckning från 2022-02-07." },
+      { code: "vg3", text: "vg meddela mig innan bokning!" },
+      { code: "vgg", text: "vg se dagens ssk ant" },
+      { code: "vgps", text: "vg se psykologens slutbedömning bland skannade dokument i TC." },
+      { code: "vgs", text: "vg se bland skannade dokument" },
+      { code: "vgs1", text: "vg se psykologens remissvar om avslutat samtalterapi bland skannade dokument i TC." },
+      { code: "vi", text: "--------------------- Instruktioner för VIDEOBESÖK Ladda ner appen \"Mitt PTJ\" på din mobil eller dator, eller gå till följande länk: http://www.ptj.se/vasastans-vardcentral/mittptj/ Innan videosamtalet med läkaren kommer du att få ett SMS med instruktioner. Följ dessa steg:" },
+      { code: "vib", text: "Videobesök" },
+      { code: "vid", text: "Ärendet granskat och vidimerat eftersom ansvarig läkare har slutat på mottagningen" },
+      { code: "video", text: "Du är inbokad VIDEOBESÖK till <<bokad_resurs_enstaka >>, <<bokad_tid_enstaka >> För provsvar och bedömning" },
+      { code: "videoo", text: "Du är inbokad VIDEOBESÖK till <<bokad_resurs_enstaka >>, <<bokad_tid_enstaka >> För röntgensvar och bedömnin" },
+      { code: "vidi", text: "kollega är på semester, remissvar vidimeras." },
+      { code: "vii", text: "1. Klicka på länken i SMS:et. 2. Godkänn med BankID. 3. Välj \"Jag accepterar\". 4. Skrolla nedåt. 5. nSvara med \"OK\" i SMS-rutan och skicka. Efter det får du en länk i chatten för att delta i videobesöket." },
+      { code: "åb", text: "åb för uppföljning och ny bedömning." },
+      { code: "åb1", text: "återbesök vid kvarstående besvär." },
+      { code: "åd", text: "(För årskontroll av diabetes)" },
+      { code: "åh", text: "Årskontroll av blodtryck" },
+      { code: "åh1", text: "- Anledningen till kallelsen är: årskontroll av underfunktion sköldkörtel samt Levaxinbehandling - Vänligen gå till laboratoriet och ta prover en vecka före besöket. (laboratoriet har lunchstängt 12-13) Obs: Ta EJ Levaxin innan provtagning!" },
+      { code: "åhh", text: "årskontroll hypertoni" },
+      { code: "åhk", text: "Tacksam om pat kallas för hypertoni årskontroll! Hälsningar Naser" },
+      { code: "åk1", text: "provsvar är ua, pat kan fortsätta med nuvarande behandling, rec förnyas." },
+      { code: "åt1", text: "uteslut åtgärdbar orsak till försämring, t.ex. infektion, hyperglycemi, anemi, dehydrering, urinretention, hypercalcemi" },
+      { code: "änd", text: "(Din tid för läkarbesök 15/12 har ändrats till ovanstående tid)" },
+      { code: "änd1", text: "(Din tid för videobesök 15/12 har ändrats till ovanstående tid)" },
+      { code: "änd3", text: "(Din tidigare tid för läkarbesök har ändrats till ovanstående Datum/Tid)" },
+      { code: "ändd", text: "(Din tid för läkarbesök har ändrats till ovanstående tid i samma dag)" },
+      { code: "psykoterapeut", text: "psykoterapeut" },
+      { code: "psyko", text: "Eftersom vår psykolog har en lång väntetid för nya patienter rekommenderar vi att patienten kontaktar internetpsykiatri eller en annan psykologmottagning." },
+      { code: "puls", text: "Får högt puls hos doktor" },
+      { code: "puls1", text: "uppger att får hög puls och bltr hos vårdpersonal" },
+      { code: "puls2", text: "känner sig stressad vid läkarbesök" },
+      { code: "pulss", text: "Förhöjd puls i vårdsituation" },
+      { code: "np", text: "Nytt elektrolytstatus om 3 månader. Beställning läggs in." },
+      { code: "plan1", text: "Lab svar brevledes. Pat kontaktar mottagningen vid utebliven effekt eller ohanterbara biverkningar. Är informerad om att det finns möjlighet till psykologbedömning här på vårdcentralen." },
+      { code: "plan2", text: "Aktuellt Aktuella besvär Njursvikt Funktionstillstånd FT: AT: Socialt Serviceinsatser Läkemedelshantering Dsk delar dosett Mål Medicinska mål Välbehandlad … Rehabiliteringsmål FT: AT: Tillgodose hjälpmedelsbehov i bostaden Omvårdnadsmål Undvika" },
+      { code: "planp", text: "vid försämring pat kommer att söka vård , blir informerat om StG samt mobila teamet pat kan ringa fram till kl 22 på kvällen" },
+      { code: "pasal", text: "Kontroll av Nationella patientöversikten och Läkemedelsförteckningen utförs. Diagnos bekräftas. Senast förskrivet: december 2024" },
+      { code: "rek", text: "rekommenderas" },
+      { code: "Rek", text: "Rekommenderas" },
+      { code: "samt", text: "Tacksam för samtalsterapi" },
+      { code: "själv", text: "Anmodas söka akut vid påfrestande suicidtankar." },
+      { code: "sui3", text: "Ej s-tankar i dagsläget. Inga tidigare s-försök." },
+      { code: "sui4", text: "Nekar till s-önskan, s-tankar eller s-planer" }
+    ]
+  },
+  provsvar: {
+    title: "Provsvar (ps1–ps16, p11–p18)",
+    startTip: "Dessa är brev till patient med provsvar. Sök på t.ex. 'ps4' eller 'B12'.",
+    phrases: [
+      { code: "ps1", text: "Ditt provsvar visar normala värde för järn, järndepo(Ferritin), vitamin B12(Kobalamin), sköldkörtelfunktion, njurfunktion, blodsocker samt blodvärde och blodstatus. Jag bifogar en kopia av provsvaret för din kännedom." },
+      { code: "PS", text: "Ditt provsvar visar normala värde för blodfetter, blodsocker, blodstatus samt sköldkörtelfunktion. En kopia av provsvar skickas hem för din kännedom." },
+      { code: "ps3", text: "Ditt provsvar visar normala värde för njurfunktion, äggvita i urinen, leverfunktion, blodfetter, blodsocker samt prostata prov. Ditt blodvärde är också normalt." },
+      { code: "ps4", text: "Svar på dina prover har kommit. Ditt provsvar visar normala värde för njurfunktion, leverfunktion, blodfetter samt normala värde för blodvärde och blodceller, din långtidssocker är nästan oförändrad jfm med förra år och du kan fortsätta med nuvarande behandling mot diabetes och hög blodtryck." },
+      { code: "ps5", text: "De prover som du lämnade senast visade normala värde för blodvärde, blodkroppar, sköldkörtel, blodsocker och njurfunktion." },
+      { code: "ps6", text: "Ditt provsvar visar normala värde för njurfunktion, leverfunktion, sköldkörtelfunktion samt normala värde för järn, B12-vitamin och blodsocker. Ditt blodvärde är också normalt. En kopia av svaret bifogas för din kännedom." },
+      { code: "ps7", text: "Ditt provsvar visar normala värde för njurfunktion, sköldkörtelfunktion samt normala värde för järn, B12-vitamin och blodsocker. Blodvärde och blodkroppar har också normala värde. En kopia av svaret bifogas för din kännedom." },
+      { code: "ps8", text: "Ditt provsvar visar normala värde för njurfunktion, leverfunktion, järn, järndepå, B12-vitamin, blodstatus och blodvärde. En kopia av svaret bifogas för din kännedom." },
+      { code: "ps9", text: "Provsvar har inkommit och dina prover var normala. Ditt sköldkörtelvärde var på övre gränsen för normalvärdet. Jag rekommenderar att man tar om provet om 6-8 veckor, och har därför lagt in ny labremiss. Om du har frågor eller funderingar, är du självklart välkommen att återkomma till oss." },
+      { code: "ps10", text: "Magnetröntgen svar är helt normlat och visar ingen avvikande, vid kvarstående besvär i ditt knä du kan söka sjukgymnast. En kopia av svaret bifogas för din kännedom." },
+      { code: "ps11", text: "Ditt provsvar visar normala värde för njurfunktion, leverfunktion, sköldkörtelfunktion samt normala värde för blodvärde, kalium och äggvita i urin(albumin), det visar att du har låg kobalamin (B12-vitamin) värde samt förhöjt fastesocker och långtidssocker. En kopia av svaret bifogas för din kän" },
+      { code: "ps12", text: "Ditt provsvar visar normala värde för njurfunktion, sköldkörtelfunktion, blodsocker, blodvärde och blodstatus samt B12-vitamin. Det visar låg järnvärde samt gränsvärde för d-vitamin, jag skickar recept för tablett Duroferon 100mg som kan tas en tablett 2 ggr dagligen under 6 månader," },
+      { code: "ps13", text: "När det gäller d-vitamin rekommenderas receptfri tablett D3-vitamin 25 µg(=1000 IE) en gång dagligen under 6 månader. Rekommendationer för bättre absorption: Järntablett ska tas med kost som innehåller c-vitamin(t.ex. Apelsinjuice), det ska inte tas med mjölkprodukter." },
+      { code: "ps14", text: "D-vitamin rekommenderas att tas med fet mat och mjölkprodukter.(t.ex. Bregott smörgås) En kopia av svaret bifogas för din kännedom." },
+      { code: "ps15", text: "Ditt provsvar visar normala värde för njurfunktion, leverfunktion, sköldkörtelfunktion samt normal värde för blodsocker. Ditt blodvärde och blodstatus är också normalt. Du har gränsvärde för järn samt din järndepå(ferritin) är lågt därför rekommenderas receptfri järntillskott t.ex. Hemofer tablett" },
+      { code: "ps16", text: "eller Hemofer plus tablett som kan tas en tablett 1-3 ggr dagligen.Du har gråzon för Kobalamin(B12-vitamin), därför rekommenderas receptfri Behepan tablett 1 mg som kan tas en tablett dagligen under 6 månader.Jag har skickat ny labremiss för uppföljning av ditt B12-vitamin och järn/järndepå värde" },
+      { code: "p11", text: "Ditt provsvar visar normala värde för njurfunktion, leverfunktion, sköldkörtelfunktion samt normala värde för järn, B12-vitamin, folsyra, D-vitamin och blodsocker. Ditt blodvärde och blodceller är också normala." },
+      { code: "p17", text: "som kan tas om 6 månader, järnprov tas alltid innan kl. 10 på morgon. Du behöver inte vara fastande. En kopia av svaret bifogas för din kännedom." },
+      { code: "p18", text: "Ditt provsvar är helt normalt, det visar normala värde för njurfunktion, leverfunktion, sköldkörtelfunktion, blodfetter, järn, blodvärde och hela blodstatus. En kopia av provsvaret bifogas för din kännedom." }
+    ]
+  },
+  psyk: {
+    title: "Psykiatri (p1–p97)",
+    startTip: "Dessa är psykiatriska statusfraser. Sök på t.ex. 'p3' eller 'suicid'.",
+    phrases: [
+      { code: "p", text: "God formell och emotionell kontakt. Orienterad x4. Neutral grundstämning och välvårdat yttre. Inget öppet psykotiskt eller suicidalt framkommer" },
+      { code: "p0", text: "Välvårdad. Vaken och orienterad. God formell- och emotionell kontakt, respekterar turordning. Ångestdriven. Lätt sänkt grundstämning. Normal psykomotorik och mimik. Normalt tankeförlopp. Inga vanföreställningar. Bejakar suicidtankar. Hjälpsökande." },
+      { code: "p1", text: "God formell och emotionell kontakt. Neutral grundstämning. Ingen synbar förhöjd ångest. Helt orienterad. Adekvat uppträdande. Inget psykotiskt eller suicidalt framkommer." },
+      { code: "p2", text: "Pat ger en god formell och emotionell kontakt, är orienterad x4. Ter sig något orolig i rummet, påtagligt nervös. Neutralt stämningsläge. Inget psykotiskt eller suicidalt framkommer." },
+      { code: "p3", text: "God formell och emotionell kontakt. Sänkt grundstämning. Förhöjd ångest. Helt orienterad. Adekvat uppträdande. Inget psykotiskt eller suicidalt framkommer." },
+      { code: "p4", text: "God formell och emotionell kontakt, inget psykotiskt eller suicidalt, sänkt grundstämning, fullt orienterad." },
+      { code: "p5", text: "Vid försämring rekommenderas patienten vända sig till psykiatriska akuten vid S:t Görans sjukhus." },
+      { code: "p6", text: "Orienterad. God formell och emotionell kontakt. Neutral grundstämning men faller i gråt initialt under samtalet. Inget suicidalt framkommer." },
+      { code: "p7", text: "Vid försämring rekommenderas att patient vända sig till psykiatriska akuten." },
+      { code: "p8", text: "Normal till lätt sänkt grundstämning. Blir tårögd under vissa delar av konsultationen, men kan även skratta och le. God formell och emotionell kontakt. Inget psykotiskt eller suicidalt." },
+      { code: "p9", text: "Vaken och alert. Ter sig orienterad. Vårdat yttre. Inga berusningstecken. God formell och emotionell kontakt. Neutralt stämningsläge. Stämningskongruenta affekter. Ingen overt ångest. Normalt tal. Tankeförlopp ter sig rakt. Inget overt psykotiskt. Normal psykomotorik. God sjukdomsinsikt. ingen suici" },
+      { code: "p91", text: "Vaken, orienterad till alla kvalitéer. Spänd, monoton och långsam i talet. Acceptabel formell kontakt, dock dålig emotionell kontakt. De medföljande mamma deltar i samtalet och blir patienten lätt irriterad och taggig i kontakten. Ter sig ej öppet psykotisk. Ingen tankestörning, adekvat tankeförlop" },
+      { code: "p911", text: ". ingen suicid tankar eller planer. Inga tidigare sucid försök. Ler under samtalet. Trevligt." },
+      { code: "p92", text: "Tankeinnehåll, förnekar hallucinationer, inga vanföreställningar. Förnekar aktuella suicidala tankar eller planer på ett trovärdigt sätt. För 5 år sedan gjort suicidförsök, men vill inte berätta om detta." },
+      { code: "p93", text: "Vårdat, åldersadekvat yttre. Vaken och fullt orienterad x 4. God formell och emotionell kontakt.Inga tecken till påverkan eller abstinens. Stämningskongruenta affekter.Fin blickkontakt. Normal mimik och psykomotorik. Kommunicerar öppet och obehindrat, ter sig fullt adekvat med fin ömsesidighet i" },
+      { code: "p93forts", text: "in ömsesidighet i samtalet. Neutral grundstämning, inga ångestmanifestationer. Inget maniformt eller ouvert psykotiskt." },
+      { code: "p94", text: "Vaken, klar och orienterad. God formell och emotionell kontakt. Neutral grundstämning. Negerar till suicidtankar, framkommer inget psykotiskt." },
+      { code: "p95", text: "Vårdat, åldersadekvat yttre. Vaken och fullt orienterad x 4. God formell och emotionell kontakt. Inga tecken till påverkan eller abstinens. Stämningskongruenta affekter. Fin blickkontakt. Normal mimik och psykomotorik. Kommunicerar öppet och obehindrat, ter sig fullt adekvat med fin ömsesid" },
+      { code: "p96", text: "Fin blickkontakt. Normal mimik och psykomotorik. Kommunicerar öppet och obehindrat, ter sig fullt adekvat med fin ömsesidighet i samtalet. Ler adekvat. Något sänkt grundstämning, inga ångestmanifestationer. Inget maniformt eller ouvert psykotiskt. Suicidalitet och/eller självskadeimpuls" },
+      { code: "p97", text: "Välvårdat, adekvat yttre. Kom i tid. God ögonkontakt. Adekvata affekter. Håller röd tråd. Kan ibland upprepa samma mening två gånger. Talar sammanhängande, svarar på frågor och talar spontant. Viskar saker till sig själv.Psykomotoriskt ua Upplevs ej ångestfylld. Inget öppet psykotiskt eller suicidat" },
+      { code: "ph", text: "PHQ-9: 10/27 p (hade 6 p i jan 2022) HAD för ångest: 12/21 p (hade 7 p jan 2022)" },
+      { code: "phq", text: "PHQ-9: 13/27 p HAD för ångest: 16/21 p" }
+    ]
+  },
+  sjukskrivning: {
+    title: "Sjukskrivning (ss1–ss5)",
+    startTip: "Sök på t.ex. 'ss' eller 'ssf'.",
+    phrases: [
+      { code: "ss", text: "ss förlängning enligt nedan: F.o.m 1/1-2023 t.o.m 15/1-2023---- 100 % nedsatt F.o.m 16/1-2023 t.o.m 26/2-2023---- 75 % nedsatt F.o.m 27/2-2023 t.o.m 9/3-2023---- 50 % nedsatt" },
+      { code: "ss1", text: "sjukskrivning" },
+      { code: "ss2", text: "Vi kan inte tyvärr ta ställning om sjukskrivning om patienten som opererades hos er." },
+      { code: "ss3", text: "Pga att pat inte fått någon tid till härvarande mottagningen trots flera kontaktförsök och pga att jag tagit del av journal härifrån och från SöS akutmottagning utfärdas retroaktiv sjukskrivning. Jag bedömer att pat inte varit in stånd att arbeta/söka arbete under denna perioden." },
+      { code: "ss4", text: "Pats sjukdomsbild är ytterst komplex och faller inte under socialstyrelsens beslutstöd" },
+      { code: "ss5", text: "social situation: var vill patienten vårdas? vad vill och kan närstående hjälpa till med? behov av HT insatser informera om närståendepenning. Behov av specialiserat palliativt team?" },
+      { code: "ssf", text: "sjukskrivnings förlängning" },
+      { code: "ssfo", text: "Sjukskrivning förlängning" },
+      { code: "sss", text: "Kopia av sjukskrivningen intyg" },
+      { code: "ks", text: "Kopia av sjukskrivning" },
+      { code: "ssri", text: "Mycket god effekt av insatt SSRI och terapi. Ger instruktion kring hur hon kan trappa ut Sertralin när det blir dags men ska avvaktar flera månader till. Hon får gärna höra av sig till mig efter behov." }
     ]
   }
 };
