@@ -41,6 +41,7 @@
     flex-direction: column;
     overflow-y: auto;
     min-width: 0;
+    transition: all 0.3s ease;
   }
 
   header {
@@ -110,7 +111,6 @@
   .body-panel h2 { margin: 0 0 6px; font-size: 1.05rem; text-align: center; }
   .body-panel .hint { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
   
-  /* Ny layout för människa + knappar */
   .body-layout {
     display: flex;
     gap: 15px;
@@ -209,6 +209,14 @@
     height: 100vh;
     box-shadow: -4px 0 15px rgba(0,0,0,0.05);
     z-index: 30;
+    transition: transform 0.3s ease, width 0.3s ease, opacity 0.3s ease;
+  }
+  .sidebar-shortcuts.collapsed {
+    width: 0 !important;
+    overflow: hidden;
+    border-left: none;
+    box-shadow: none;
+    opacity: 0;
   }
   .sidebar-header {
     background: var(--primary-dark);
@@ -354,6 +362,53 @@
   .lock-box button:hover { background: var(--primary-dark); }
   .lock-error { color: #b91c1c; font-size: 0.88rem; margin-top: 10px; min-height: 1.2em; }
   .app-hidden { display: none !important; }
+
+  /* ===== SIDOPANEL TOGGLE-KNAPP ===== */
+  .sidebar-toggle-btn {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 100;
+    background: var(--primary-dark);
+    color: #fff;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    padding: 16px 10px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    font-weight: bold;
+    box-shadow: -3px 0 12px rgba(0,0,0,0.2);
+    transition: right 0.3s ease, background 0.2s, transform 0.3s ease;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .sidebar-toggle-btn:hover {
+    background: var(--primary);
+  }
+  .sidebar-toggle-btn .toggle-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  body.sidebar-open .sidebar-toggle-btn {
+    right: 380px;
+  }
+  @media (max-width: 1200px) {
+    body.sidebar-open .sidebar-toggle-btn {
+      right: 0;
+      top: auto;
+      bottom: 20px;
+      transform: none;
+      border-radius: 10px 10px 0 0;
+    }
+  }
 </style>
 </head>
 <body>
@@ -390,7 +445,6 @@
         <p class="hint">Klicka på en del på kroppen eller knapparna bredvid</p>
 
         <div class="body-layout">
-          <!-- Människan till vänster -->
           <svg class="body-map" viewBox="0 0 360 560" xmlns="http://www.w3.org/2000/svg">
             <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="2">
               <circle cx="180" cy="52" r="28"/>
@@ -479,7 +533,6 @@
             </g>
           </svg>
 
-          <!-- Knapparna till höger om människan -->
           <div class="quick-pills">
             <button class="pill" data-part="helkropp" onclick="selectPart('helkropp')">Helkropp / Neurologi</button>
             <button class="pill" data-part="hud" onclick="selectPart('hud')">Alla hudfraser</button>
@@ -499,13 +552,18 @@
     </div>
   </div>
 
-  <div class="sidebar-shortcuts">
+  <div class="sidebar-shortcuts collapsed" id="sidebarShortcuts">
     <div class="sidebar-tabs">
       <div class="sidebar-tab active" id="tabAll" onclick="switchSidebarTab('all')">Alla</div>
       <div class="sidebar-tab" id="tabFav" onclick="switchSidebarTab('fav')">Favoriter (<span id="favCount">0</span>)</div>
     </div>
     <div class="sidebar-content" id="shortcutList"></div>
   </div>
+
+  <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Visa/dölj sidopanel">
+    <span id="toggleIcon">📋</span>
+    <span class="toggle-label">Favoriter</span>
+  </button>
 
 </div>
 
@@ -542,8 +600,32 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+// ========== SIDOPANEL TOGGLE ==========
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebarShortcuts');
+  const icon = document.getElementById('toggleIcon');
+  const isCollapsed = sidebar.classList.toggle('collapsed');
+  document.body.classList.toggle('sidebar-open', !isCollapsed);
+  icon.textContent = isCollapsed ? '📋' : '✕';
+  localStorage.setItem('fraslexikon_sidebar_open', isCollapsed ? '0' : '1');
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  const saved = localStorage.getItem('fraslexikon_sidebar_open');
+  const sidebar = document.getElementById('sidebarShortcuts');
+  const icon = document.getElementById('toggleIcon');
+  if (saved === '1') {
+    sidebar.classList.remove('collapsed');
+    document.body.classList.add('sidebar-open');
+    icon.textContent = '✕';
+  } else {
+    sidebar.classList.add('collapsed');
+    document.body.classList.remove('sidebar-open');
+    icon.textContent = '📋';
+  }
+});
+
 // ========== DATA ==========
-// (Datan är exakt samma som i din senaste version)
 const DATA = {
   oron: { title: "Öron", startTip: "Börja med <strong>ör2</strong> eller <strong>ör6</strong> vid normalstatus, eller <strong>ör</strong> vid vax/behandlingsplan.", phrases: [ { code: "ör2", rec: true, text: "Bilateralt retningsfria hörselgångar och trumhinnor." }, { code: "ör6", rec: true, text: "Bilat hg ua. Bleka normalställda trh. Luftade mellanöron." }, { code: "ör", rec: true, text: "Öron Vä en del vax dock ej helt tilltäppande. Höger hg fritt, trh insp ua. HA höger. Bedömning Således en del vax vä hörselgång men ej tilltäppande. Skall ändå sprejas med vaxupplösande sprej x2 dagl i 1 v och sedan spolning hemma. Pga snar katarakt-op avvaktar vi med vaxbehandlingen tills o" }, { code: "ör1", text: "Har en mild extern otit grad 1. Ingen sekretion. Ingen rodnad. Inga infektionstecken. Normalställd trumhinna. Transparent, intakt." }, { code: "ör3", text: "STrumhinnan har ett normalt utseende men är vanligtvis ogenomskinlig (kan vara matt, gulaktig [bärnstensgul] eller lätt gråaktig) och ibland kärlinjicerad (radierande kärlteckningar) och som regel är den indragen (retraherad) och centralt belägen.En vätskespegel (vätska i mellanörat) kan vara synlig" }, { code: "ör4", text: "lätt indragna bilateralt men lyfter fint inverst på siegling, inga infektionstecken" }, { code: "ör5", text: "Otoskopi: Vänster: Indragen trumhinna, lite lätt rodnad i övre kanten. Ingen generell rodnad." }, { code: "trh", text: "buktande icke ogenomskinlig trh:or bilateralt" } ] },
   mage: { title: "Mage / Buk (B) & Njurar", startTip: "Börja med <strong>B3</strong> eller <strong>B6</strong> för enkel normalstatus, <strong>B1</strong>/<strong>B4</strong> vid lätt ömhet, eller <strong>B7</strong> för buksmärta-anamnes.", phrases: [ { code: "B1", text: "mjuk och oöm, normal tarmljud, inga palpabla resistenser eller organomegali." }, { code: "B2", text: "Ses sammanfallen. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, men lätt öm umbilikalt vä, inga palpabla resistenser eller organomegali." }, { code: "B3", rec: true, text: "Normalkonfigurerad. Normala tarmljud. Palperas mjuk och oöm. Inga patologiskt palp. resistenser. Ingen dunkömhet över njurloger. Ingen hepato- eller splenomegali." }, { code: "B4", text: "Ses sammanfallen. Inga operationsärr. Auskulteras med normala tarmljud. Normal perkussionston. Palperas mjuk, lätt ömmande vid palp i epigastriet men i övrigt oöm, inga palpabla resistenser och ingen palpabel organomegali. Ej dunkömhet över höger arcus eller njurloger." }, { code: "B5", text: "Mjuk/symmetrisk, ej banköm över njurar, negativ Murphys och McBurneys. Relaterad smärta med strålning mot vä arkus." }, { code: "B6", rec: true, text: "Palperas mjuk och oöm. Tarmljud finns." }, { code: "B7", text: "Återkommande märta i övre delen av magen, som en tyngdkänsla, igår mer kontinuerlig men minskad smärta än tidigare. NRS 5-6. Afebril. Inga kända sjukdomar i botten. Inget trauma mot magen. Inget illamående el kräkn. Ej påverkat allmäntillstånd. Kan sköta magen samt miktera utan problem" }, { code: "B8", text: "Ej dunkömhet över njurloger" }, { code: "UVI", text: "lätt palpömhet suprapubisk, ej dunkömhet över njurloger" }, { code: "njur", text: "Ej dunkömhet över höger arcus eller njurloger." }, { code: "njur1", text: "ej dunkömhet över njurloger" } ] },
@@ -636,7 +718,6 @@ function initApp() {
   selectPart('oron');
 }
 
-// Bygg sidopanelen (Alla eller endast Favoriter)
 function buildSidebar() {
   const container = document.getElementById('shortcutList');
   let html = '';
@@ -685,7 +766,6 @@ function buildSidebar() {
   container.innerHTML = html;
 }
 
-// Växla mellan flikarna "Alla" och "Favoriter"
 function switchSidebarTab(tab) {
   currentTab = tab;
   document.getElementById('tabAll').classList.toggle('active', tab === 'all');
@@ -693,7 +773,6 @@ function switchSidebarTab(tab) {
   buildSidebar();
 }
 
-// Klickar man i sidopanelen kopieras texten
 function handleShortcutClick(code, text) {
   const cleanText = text.replace(/\*\*/g, '');
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -798,80 +877,59 @@ function fallbackCopy(text, done) {
   ta.style.opacity = '0';
   document.body.appendChild(ta);
   ta.select();
-  try { document.execCommand('copy'); if(typeof done === 'function') done(); } catch (e) { alert('Kunde inte kopiera automatiskt.'); }
+  try {
+    document.execCommand('copy');
+    if (typeof done === 'function') done();
+  } catch (err) {
+    console.error('Kopiering misslyckades', err);
+  }
   document.body.removeChild(ta);
 }
 
-// ========== SÖKNING ==========
-function handleSearch() {
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+// ========== SÖKFUNKTION ==========
+document.getElementById('searchInput').addEventListener('input', function() {
+  const query = this.value.trim().toLowerCase();
   const resultsBox = document.getElementById('searchResults');
   
-  if (!q) {
+  if (query.length < 1) {
     resultsBox.classList.remove('active');
+    resultsBox.innerHTML = '';
     return;
   }
-
-  const hits = [];
-  Object.keys(DATA).forEach(partKey => {
-    const item = DATA[partKey];
-    item.phrases.forEach((p, idx) => {
-      const hay = (p.code + ' ' + p.text).toLowerCase();
-      if (hay.includes(q)) {
-        hits.push({ partKey, idx, code: p.code, text: p.text, partTitle: item.title });
-      }
-    });
-  });
-
-  if (!hits.length) {
-    resultsBox.innerHTML = `<div style="padding:12px; color:#64748b;">Inga träffar på "${escapeHtml(q)}".</div>`;
-    resultsBox.classList.add('active');
-    return;
-  }
-
-  let html = '';
-  hits.slice(0, 15).forEach(h => {
-    html += `
-      <div class="search-item" onclick="goToSearchResult('${h.partKey}', ${h.idx})">
-        <span class="s-code">${escapeHtml(h.code)}</span>
-        <span style="font-size:0.8rem;color:#94a3b8;margin-right:8px;">[${escapeHtml(h.partTitle)}]</span>
-        <span class="s-text">${escapeHtml(h.text.replace(/\*\*/g, ''))}</span>
-      </div>
-    `;
-  });
-  if (hits.length > 15) {
-    html += `<div style="padding:10px; text-align:center; font-size:0.85rem; color:#64748b;">Visar 15 av ${hits.length} träffar. Var mer specifik.</div>`;
-  }
   
-  resultsBox.innerHTML = html;
-  resultsBox.classList.add('active');
-}
-
-function goToSearchResult(partKey, idx) {
-  document.getElementById('searchResults').classList.remove('active');
-  document.getElementById('searchInput').value = '';
-  
-  selectPart(partKey);
-  
-  setTimeout(() => {
-    const cards = document.querySelectorAll('#phrasesPanel .phrase-card');
-    if (cards[idx]) {
-      cards[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      cards[idx].style.boxShadow = "0 0 0 4px #1d4ed8";
-      setTimeout(() => cards[idx].style.boxShadow = "", 2000);
+  const results = [];
+  for (const key in DATA) {
+    if (DATA.hasOwnProperty(key)) {
+      const section = DATA[key];
+      section.phrases.forEach(p => {
+        const codeMatch = p.code.toLowerCase().includes(query);
+        const textMatch = p.text.toLowerCase().includes(query);
+        if (codeMatch || textMatch) {
+          results.push({ partKey: key, code: p.code, text: p.text, title: section.title });
+        }
+      });
     }
-  }, 100);
-}
+  }
+  
+  if (results.length === 0) {
+    resultsBox.innerHTML = `<div class="search-item"><span class="s-text">Inga träffar</span></div>`;
+  } else {
+    resultsBox.innerHTML = results.slice(0, 50).map(r => `
+      <div class="search-item" onclick="selectPart('${escapeHtml(r.partKey)}'); document.getElementById('searchInput').value=''; document.getElementById('searchResults').classList.remove('active');">
+        <span class="s-code">${escapeHtml(r.code)}</span>
+        <span class="s-text">${escapeHtml(r.text.replace(/\*\*/g, ''))}</span>
+      </div>
+    `).join('');
+  }
+  resultsBox.classList.add('active');
+});
 
 document.addEventListener('click', function(e) {
-  const searchContainer = document.querySelector('.search-container');
-  if (searchContainer && !searchContainer.contains(e.target)) {
+  const searchBox = e.target.closest('.search-container');
+  if (!searchBox) {
     document.getElementById('searchResults').classList.remove('active');
   }
 });
-
-document.getElementById('searchInput').addEventListener('input', handleSearch);
-
 </script>
 </body>
 </html>
